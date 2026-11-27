@@ -85,6 +85,83 @@ body {
   color: var(--text);
 }
 
+/* Nav dropdown */
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-dropdown-trigger:hover {
+  color: var(--text);
+}
+.nav-dropdown-trigger .plus {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  line-height: 1;
+}
+.nav-dropdown.open .plus {
+  transform: rotate(45deg);
+}
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0;
+  min-width: 230px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 200;
+}
+.nav-dropdown.open .nav-dropdown-menu {
+  display: block;
+}
+.nav-dropdown-menu a {
+  display: block;
+  padding: 0.5rem 1.25rem;
+  font-size: 14px !important;
+  color: var(--text-muted) !important;
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.nav-dropdown-menu a:hover {
+  background: var(--mist);
+  color: var(--navy) !important;
+}
+
+/* Mobile sublinks */
+.mobile-sublink {
+  padding-left: 1.5rem !important;
+  font-size: 14px !important;
+  color: var(--text-light) !important;
+}
+.mobile-programs-label {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 500;
+  pointer-events: none;
+}
+
 .nav-toggle {
   display: none;
   background: none;
@@ -152,7 +229,7 @@ body {
 }
 
 .text-link {
-  font-size: 13px;
+  font-size: inherit;
   color: var(--slate);
   text-decoration: none;
   border-bottom: 0.5px solid var(--border-mid);
@@ -559,13 +636,13 @@ section {
   margin-bottom: 0.5rem;
 }
 .callout-box p {
-  font-size: 16px;
+  font-size: 17px;
   color: var(--text);
   line-height: 1.7;
   margin-bottom: 0.75rem;
 }
 .callout-box .text-link {
-  font-size: 13px;
+  font-size: inherit;
 }
 .program-text p:last-child {
   margin-bottom: 0;
@@ -1016,6 +1093,185 @@ blockquote cite {
   font-weight: 500;
   color: var(--navy);
   margin-bottom: 1.5rem;
+}
+
+/* ---- GIVE PAGE ---- */
+.give-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.give-method {
+  padding: 2rem 0;
+  border-top: 0.5px solid var(--border);
+}
+
+.give-method h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.give-method p {
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.8;
+  max-width: 680px;
+  margin-bottom: 0.75rem;
+}
+
+.give-method p:last-of-type {
+  margin-bottom: 0;
+}
+
+.give-method .text-link {
+  color: var(--teal);
+  border-bottom: 1.5px solid var(--teal);
+}
+.give-method .text-link:hover {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+
+.give-ein {
+  margin-top: 2rem;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---- VIDEO EMBED ---- */
+.video-embed {
+  margin: 1.5rem 0 3rem;
+}
+.video-facade {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+  cursor: pointer;
+}
+.video-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+.video-facade.playing .video-thumb,
+.video-facade.playing .video-play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, opacity 0.3s;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+.video-facade:hover .video-play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.video-facade.playing .video-iframe {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* CHOP SHOP logo */
+.chopshop-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ---- BREADCRUMB ---- */
+.breadcrumb {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.breadcrumb a {
+  color: var(--navy);
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ---- PROGRAM H3 LINKS ---- */
+.program-text h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.program-text h3 a:hover {
+  color: var(--teal);
+}
+
+/* ---- CHOPSHOP HISTORY ---- */
+.chopshop-history {
+  margin-top: 2rem;
+}
+.history-year {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.history-year-label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--navy);
+  padding-top: 0.1rem;
+}
+.history-year-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.history-year-content ul li {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.6;
+  padding: 0.15rem 0;
+}
+.history-note {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+.section-divider {
+  border: none;
+  border-top: 2px solid rgba(0, 66, 89, 0.4);
+  margin: 3rem 0 0;
 }
 
 /* ---- FOOTER ---- */

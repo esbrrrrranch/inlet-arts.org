@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experience Dance Program | Inlet Arts</title>
+    <meta name="description" content="The Experience Dance Program brings free lecture-demonstrations, movement classes, and open studio sessions to community venues across Seattle's Eastside." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="images/Inlet_Arts_logo-horizontal-Transparent.png" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger">Programs <span class="plus">+</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="danceblast.html">Dance Blast!</a>
+            <a href="chopshop.html">CHOP SHOP: Bodies of Work</a>
+            <a href="experience.html">Experience Dance Program</a>
+            <a href="rise.html">RISE</a>
+          </div>
+        </div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Press & Contact</a>
+        <a href="give.html">Give</a>
+      </div>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" onclick="closeMobile()">Home</a>
+      <span class="mobile-programs-label">Programs</span>
+      <a href="danceblast.html" onclick="closeMobile()" class="mobile-sublink">Dance Blast!</a>
+      <a href="chopshop.html" onclick="closeMobile()" class="mobile-sublink">CHOP SHOP: Bodies of Work</a>
+      <a href="experience.html" onclick="closeMobile()" class="mobile-sublink">Experience Dance Program</a>
+      <a href="rise.html" onclick="closeMobile()" class="mobile-sublink">RISE</a>
+      <a href="about.html" onclick="closeMobile()">About</a>
+      <a href="contact.html" onclick="closeMobile()">Press & Contact</a>
+      <a href="give.html" onclick="closeMobile()">Give</a>
+    </div>
+
+    <section id="experience">
+      <div class="section-wrap">
+
+        <p class="breadcrumb"><a href="programs.html">← Programs</a></p>
+
+        <div class="program-block" style="border-bottom: none; padding-bottom: 0;">
+          <div class="program-img-col">
+            <div class="program-img-wrap">
+              <img
+                src="images/edp.jpg"
+                alt="Experience Dance Program"
+                onerror="this.parentElement.classList.add('img-fallback')"
+              />
+            </div>
+            <p class="photo-caption"><em>Dancers in a master class offered by CHOP SHOP, February 2018. Photo: Bret Doss</em></p>
+          </div>
+          <div class="program-text">
+            <span class="tag">Community · Year-round</span>
+            <h3>Experience Dance Program</h3>
+            <p>
+              Free lecture-demonstrations, movement classes, and open studio sessions woven through all Inlet Arts programming — in partnership with community groups across the Eastside. The Experience Dance Program is built on a simple belief: everyone deserves to encounter live dance.
+            </p>
+            <p>
+              1,000+ participants served across venues including:
+            </p>
+            <ul>
+              <li><a href="https://www.bellevuewa.gov/city-government/departments/parks/parks-and-facilities/community-centers/south-bellevue-community-center" target="_blank" rel="noopener" class="text-link">South Bellevue Community Center ↗</a></li>
+              <li><a href="https://www.bellevuearts.org/" target="_blank" rel="noopener" class="text-link">Bellevue Arts Museum ↗</a></li>
+              <li><a href="https://www.bellevuewa.gov/city-government/departments/parks/parks-and-facilities/community-centers/crossroads-community-center" target="_blank" rel="noopener" class="text-link">Crossroads Community Center ↗</a></li>
+              <li><a href="https://www.kcls.org/" target="_blank" rel="noopener" class="text-link">Eastside Libraries (KCLS) ↗</a></li>
+            </ul>
+            <p>
+              Events are free and open to the public. No dance experience required.
+            </p>
+
+            <div class="callout-box">
+              <h4>Partner with us</h4>
+              <p>If you represent a community organization, library, or public venue and would like to host an Experience Dance event, we'd love to hear from you.</p>
+              <a href="contact.html" class="text-link">Get in touch &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 Inlet Arts ·
+        <a href="https://inlet-arts.org">inlet-arts.org</a> ·
+        Inlet Arts is a registered 501(c)(3) nonprofit corporation.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
