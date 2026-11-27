@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RISE | Inlet Arts</title>
+    <meta name="description" content="RISE is Inlet Arts' summer dance intensive pairing emerging dancers with choreographers and educators from Seattle and the national field. Coming Summer 2027." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="images/Inlet_Arts_logo-horizontal-Transparent.png" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger">Programs <span class="plus">+</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="danceblast.html">Dance Blast!</a>
+            <a href="chopshop.html">CHOP SHOP: Bodies of Work</a>
+            <a href="experience.html">Experience Dance Program</a>
+            <a href="rise.html">RISE</a>
+          </div>
+        </div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Press & Contact</a>
+        <a href="give.html">Give</a>
+      </div>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" onclick="closeMobile()">Home</a>
+      <span class="mobile-programs-label">Programs</span>
+      <a href="danceblast.html" onclick="closeMobile()" class="mobile-sublink">Dance Blast!</a>
+      <a href="chopshop.html" onclick="closeMobile()" class="mobile-sublink">CHOP SHOP: Bodies of Work</a>
+      <a href="experience.html" onclick="closeMobile()" class="mobile-sublink">Experience Dance Program</a>
+      <a href="rise.html" onclick="closeMobile()" class="mobile-sublink">RISE</a>
+      <a href="about.html" onclick="closeMobile()">About</a>
+      <a href="contact.html" onclick="closeMobile()">Press & Contact</a>
+      <a href="give.html" onclick="closeMobile()">Give</a>
+    </div>
+
+    <section id="rise">
+      <div class="section-wrap">
+
+        <p class="breadcrumb"><a href="programs.html">← Programs</a></p>
+
+        <div class="program-block reverse" style="border-bottom: none; padding-bottom: 0;">
+          <div class="program-img-col">
+            <div class="program-img-wrap">
+              <img
+                src="images/rise.jpg"
+                alt="RISE dance intensive"
+                onerror="this.parentElement.classList.add('img-fallback')"
+              />
+            </div>
+            <p class="photo-caption"><em>Brandon Cournay and Allison Schuster performing in Emily Schoen Branch's work at Jacob's Pillow. Photo: Christopher Duggan</em></p>
+          </div>
+          <div class="program-text">
+            <span class="tag">Intensive · Summer 2027</span>
+            <h3>RISE</h3>
+            <p>
+              An intimate two-week intensive pairing emerging dancers with choreographers and educators from Seattle and the national field. Set in the beauty of the Pacific Northwest, with a public culminating performance.
+            </p>
+            <p>
+              RISE is designed for dancers ready to deepen their practice — to work closely with established artists, develop new material, and find community with peers who share their commitment to the craft.
+            </p>
+
+            <div class="callout-box">
+              <h4>Coming Summer 2027</h4>
+              <p>Details — including faculty, dates, location, and application — are coming soon. Email <a href="mailto:emily@inlet-arts.org" class="text-link">emily@inlet-arts.org</a> to be added to the RISE interest list.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 Inlet Arts ·
+        <a href="https://inlet-arts.org">inlet-arts.org</a> ·
+        Inlet Arts is a registered 501(c)(3) nonprofit corporation.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

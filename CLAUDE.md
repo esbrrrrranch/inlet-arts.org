@@ -47,3 +47,7 @@ Images live in `images/`. All `<img>` tags use `onerror` to add a fallback class
 ## Deployment
 
 Push to `main` — GitHub Pages serves the site automatically. The `CNAME` file sets the custom domain to `inlet-arts.org`.
+
+## Working with Emily
+
+Emily is not a developer and just needs assistance with making light content updates to the website. Follow her directions and when she is satisfied, write a commit and push directly to main and the site will deploy.

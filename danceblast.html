@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dance Blast! | Inlet Arts</title>
+    <meta name="description" content="Dance Blast! is Inlet Arts' after-school dance program for grades K–5 on Seattle's Eastside. Seven to ten weeks of movement, creativity, and joy." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="images/Inlet_Arts_logo-horizontal-Transparent.png" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger">Programs <span class="plus">+</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="danceblast.html">Dance Blast!</a>
+            <a href="chopshop.html">CHOP SHOP: Bodies of Work</a>
+            <a href="experience.html">Experience Dance Program</a>
+            <a href="rise.html">RISE</a>
+          </div>
+        </div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Press & Contact</a>
+        <a href="give.html">Give</a>
+      </div>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" onclick="closeMobile()">Home</a>
+      <span class="mobile-programs-label">Programs</span>
+      <a href="danceblast.html" onclick="closeMobile()" class="mobile-sublink">Dance Blast!</a>
+      <a href="chopshop.html" onclick="closeMobile()" class="mobile-sublink">CHOP SHOP: Bodies of Work</a>
+      <a href="experience.html" onclick="closeMobile()" class="mobile-sublink">Experience Dance Program</a>
+      <a href="rise.html" onclick="closeMobile()" class="mobile-sublink">RISE</a>
+      <a href="about.html" onclick="closeMobile()">About</a>
+      <a href="contact.html" onclick="closeMobile()">Press & Contact</a>
+      <a href="give.html" onclick="closeMobile()">Give</a>
+    </div>
+
+    <section id="danceblast">
+      <div class="section-wrap">
+
+        <p class="breadcrumb"><a href="programs.html">← Programs</a></p>
+
+        <div class="video-embed">
+          <div class="video-facade" id="videoFacade" onclick="this.classList.add('playing'); var f=this.querySelector('.video-iframe'); f.src=f.dataset.src;">
+            <img class="video-thumb" src="https://img.youtube.com/vi/lCAQlxA44bA/maxresdefault.jpg" alt="Dance Blast! Highlight Reel" />
+            <button class="video-play-btn" aria-label="Play Dance Blast! highlight reel" onclick="event.stopPropagation(); var facade=this.closest('.video-facade'); facade.classList.add('playing'); var f=facade.querySelector('.video-iframe'); f.src=f.dataset.src;">
+              <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity=".9"/><path d="M45 24L27 14v20" fill="#c00"/></svg>
+            </button>
+            <iframe
+              class="video-iframe"
+              data-src="https://www.youtube.com/embed/lCAQlxA44bA?autoplay=1&rel=0&modestbranding=1"
+              title="Dance Blast! Highlight Reel"
+              frameborder="0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="program-block reverse" style="border-bottom: none; padding-bottom: 0;">
+          <div class="program-img-col">
+            <div class="danceblast-grid">
+              <div class="danceblast-img-wrap" id="db-1"><img src="images/danceblast-1.jpg" alt="Dance Blast class" onerror="this.parentElement.classList.add('img-fallback')" /></div>
+              <div class="danceblast-img-wrap" id="db-3"><img src="images/danceblast-3.jpg" alt="Dance Blast class" onerror="this.parentElement.classList.add('img-fallback')" /></div>
+              <div class="danceblast-img-wrap" id="db-2"><img src="images/danceblast-2.jpg" alt="Dance Blast class" onerror="this.parentElement.classList.add('img-fallback')" /></div>
+              <div class="danceblast-img-wrap" id="db-5"><img src="images/danceblast-5.jpg" alt="Dance Blast class" onerror="this.parentElement.classList.add('img-fallback')" /></div>
+              <div class="danceblast-img-wrap" id="db-6"><img src="images/danceblast-6.jpg" alt="Dance Blast class" onerror="this.parentElement.classList.add('img-fallback')" /></div>
+            </div>
+            <p class="photo-caption"><em>Youth participating in a Dance Blast class in Northshore School District, October 2026.</em></p>
+          </div>
+          <div class="program-text">
+            <span class="tag">Youth · After-School Programming</span>
+            <h3>Dance Blast!</h3>
+            <p>
+              Inlet Arts' after-school dance program for grades K–5. Learn moves from pop culture, build your own choreography, and close every class with a dance jam: music, lights, full energy.
+            </p>
+            <p>
+              Seven to ten weeks of movement, creativity, and joy — ending with an open showing for families. Scholarships are available.
+            </p>
+
+            <h4>Winter 2027 Sessions</h4>
+            <ul class="sessions-list">
+              <li>
+                <div class="school-img-wrap" id="school-woodmoor">
+                  <img src="images/school-woodmoor.png" alt="Woodmoor Elementary" />
+                </div>
+                <div class="school-text">
+                  <strong><a href="https://woodmoor.nsd.org/" target="_blank" rel="noopener">Woodmoor Elementary</a></strong><br />
+                  Jan 19 – Mar 23<br />
+                  <a href="https://www.zeffy.com/en-US/ticketing/dance-blast-woodmoor-elementary-winter--2027" target="_blank" rel="noopener" class="text-link">Register &rarr;</a>
+                </div>
+              </li>
+              <li>
+                <div class="school-img-wrap" id="school-arrowhead">
+                  <img src="images/school-arrowhead.webp" alt="Arrowhead Elementary" />
+                </div>
+                <div class="school-text">
+                  <strong><a href="https://arrowhead.nsd.org/our-school" target="_blank" rel="noopener">Arrowhead Elementary</a></strong><br />
+                  Jan 20 – Mar 17<br />
+                  <a href="https://www.zeffy.com/en-US/ticketing/dance-blast-arrowhead-winter--2027" target="_blank" rel="noopener" class="text-link">Register &rarr;</a>
+                </div>
+              </li>
+              <li>
+                <div class="school-img-wrap" id="school-eastridge">
+                  <img src="images/school-eastridge.jpg" alt="East Ridge Elementary" />
+                </div>
+                <div class="school-text">
+                  <strong><a href="https://eastridge.nsd.org/" target="_blank" rel="noopener">East Ridge Elementary</a> — Woodinville</strong><br />
+                  Jan 13 – Mar 31<br />
+                  <a href="https://www.zeffy.com/en-US/ticketing/dance-blast-east-ridge-elementary" target="_blank" rel="noopener" class="text-link">Register &rarr;</a>
+                </div>
+              </li>
+              <li>
+                <div class="school-img-wrap" id="school-blackwell">
+                  <img src="images/school-blackwell.jpg" alt="Elizabeth Blackwell Elementary" />
+                </div>
+                <div class="school-text">
+                  <strong><a href="https://maps.app.goo.gl/pmyRmsqKXuKnjMiP7" target="_blank" rel="noopener">Elizabeth Blackwell Elementary</a> — Sammamish</strong><br />
+                  <span class="text-muted">Registration coming soon</span>
+                </div>
+              </li>
+              <li>
+                <div class="school-img-wrap" id="school-giddens">
+                  <img src="images/school-giddens.webp" alt="The Giddens School" />
+                </div>
+                <div class="school-text">
+                  <strong><a href="https://maps.app.goo.gl/JHLeP5PmfWrcGXcY7" target="_blank" rel="noopener">The Giddens School</a> — Seattle</strong><br />
+                  <span class="text-muted">Registration coming soon</span>
+                </div>
+              </li>
+            </ul>
+            <div class="callout-box">
+              <h4>Bring Inlet Arts to your school</h4>
+              <p>
+                We're looking for additional schools for 2027 and beyond. If you're
+                a principal, PTA leader, or parent who'd like to bring creative
+                movement to your school, we'd love to talk. We handle instructor
+                hiring, curriculum, and program logistics, and ask schools for space
+                and partnership on registration.
+              </p>
+              <a href="contact.html" class="text-link">Get in touch &rarr;</a>
+            </div>
+          </div>
+          <div class="teachers-section-full">
+            <h4>Meet the Teachers</h4>
+            <div class="teachers-grid">
+              <div class="teacher-card">
+                <div class="teacher-img-wrap">
+                  <img src="images/Kendall headshot.jpeg" alt="Kendall" onerror="this.parentElement.classList.add('img-fallback')" />
+                </div>
+                <h5>Kendall</h5>
+                <p>Kendall holds a BA in Dance from the University of Washington. She has been dancing since age 7 and enjoys a wide range of styles. She is co-director of Orange County Peace Camp, an annual summer program for children ages 3–18 in California, and works on Seattle film sets in the camera and lighting departments.</p>
+              </div>
+              <div class="teacher-card">
+                <div class="teacher-img-wrap">
+                  <img src="images/Arianna T headshot.jpeg" alt="Arianna" onerror="this.parentElement.classList.add('img-fallback')" />
+                </div>
+                <h5>Arianna</h5>
+                <p>Arianna holds a BA in Dance and Education from the University of Washington. With years of experience teaching dance, preschool, and elementary school, she is passionate about bringing dance and education together and continues her work as a dance artist and educator in the Seattle area.</p>
+              </div>
+              <div class="teacher-card">
+                <div class="teacher-img-wrap">
+                  <img src="images/Chloe headshot.jpeg" alt="Chloe" onerror="this.parentElement.classList.add('img-fallback')" />
+                </div>
+                <h5>Chloe</h5>
+                <p>Chloe is a dancer and educator trained in ballet, jazz, and contemporary dance. She holds a BA in Dance and Political Science from the University of Washington and brings a commitment to inclusive, inspired learning to every class she teaches.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 Inlet Arts ·
+        <a href="https://inlet-arts.org">inlet-arts.org</a> ·
+        Inlet Arts is a registered 501(c)(3) nonprofit corporation.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
