@@ -19,7 +19,7 @@
   --border-mid: rgba(0, 66, 89, 0.2);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
-  --max-w: 1200px;
+  --max-w: 900px;
   --radius: 4px;
 }
 
@@ -39,8 +39,8 @@ body {
   font-family: var(--font-body);
   color: var(--text);
   background: var(--white);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 /* ---- NAV ---- */
@@ -64,7 +64,7 @@ body {
   text-decoration: none;
 }
 .nav-logo-img {
-  height: 72px;
+  height: 108px;
   width: auto;
   display: block;
 }
@@ -74,7 +74,7 @@ body {
   gap: 2rem;
 }
 .nav-links a {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--text-muted);
   text-decoration: none;
@@ -213,7 +213,7 @@ body {
 }
 
 .eyebrow {
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
@@ -222,8 +222,8 @@ body {
 
 .hero-content h1 {
   font-family: var(--font-display);
-  font-size: clamp(48px, 7vw, 72px);
-  font-weight: 300;
+  font-size: clamp(56px, 8vw, 88px);
+  font-weight: 500;
   line-height: 1.1;
   margin-bottom: 1.25rem;
   color: var(--white);
@@ -266,7 +266,7 @@ body {
 
 .mission-quote {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 26px;
   font-style: italic;
   font-weight: 300;
   color: var(--slate);
@@ -278,7 +278,7 @@ body {
 }
 
 .org-description {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text-muted);
   max-width: 700px;
   margin-bottom: 2.5rem;
@@ -416,14 +416,14 @@ section {
 }
 .section-header h2 {
   font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 300;
+  font-size: 44px;
+  font-weight: 500;
   color: var(--navy);
   margin-bottom: 0.75rem;
   line-height: 1.2;
 }
 .section-header p {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text-muted);
   max-width: 600px;
   line-height: 1.7;
@@ -433,11 +433,11 @@ section {
 .program-block {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  gap: 5rem;
   align-items: start;
   margin-bottom: 4rem;
   padding-bottom: 4rem;
-  border-bottom: 1.5px solid var(--border-mid);
+  border-bottom: 2px solid rgba(0, 66, 89, 0.4);
 }
 .program-block:last-child {
   margin-bottom: 0;
@@ -472,7 +472,7 @@ section {
   border-radius: var(--radius);
   background: var(--sand);
   overflow: hidden;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
 }
 .program-img-wrap img {
   width: 100%;
@@ -514,6 +514,7 @@ section {
 .tag {
   display: inline-block;
   font-size: 13px;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -525,8 +526,8 @@ section {
 
 .program-text h3 {
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 400;
+  font-size: 38px;
+  font-weight: 500;
   margin-bottom: 1rem;
   line-height: 1.25;
 }
@@ -538,7 +539,7 @@ section {
   text-decoration: underline;
 }
 .program-text p {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text);
   line-height: 1.8;
   margin-bottom: 1.25rem;
@@ -552,13 +553,13 @@ section {
 }
 .callout-box h4 {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 500;
   color: var(--navy);
   margin-bottom: 0.5rem;
 }
 .callout-box p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text);
   line-height: 1.7;
   margin-bottom: 0.75rem;
@@ -573,7 +574,7 @@ section {
   margin: 0.5rem 0 1rem 1.25rem;
 }
 .program-text ul li {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text);
   line-height: 1.8;
   margin-bottom: 8px;
@@ -662,7 +663,7 @@ section {
   font-weight: 700;
 }
 .team-text p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-muted);
   line-height: 1.75;
 }
@@ -690,7 +691,7 @@ blockquote {
 }
 blockquote p {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 17px;
   font-style: italic;
   font-weight: 300;
   color: var(--text);
@@ -786,6 +787,7 @@ blockquote cite {
 
 .teacher-img-wrap {
   aspect-ratio: 1 / 1;
+  width: 190px;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--sand);
@@ -809,7 +811,7 @@ blockquote cite {
 }
 
 .teacher-card p {
-  font-size: 0.875rem;
+  font-size: 15px;
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -824,7 +826,7 @@ blockquote cite {
   padding: 1rem 0;
   border-top: 0.5px solid var(--border);
   line-height: 1.7;
-  font-size: 0.95rem;
+  font-size: 15px;
 }
 
 .sessions-list li:last-child {
@@ -835,6 +837,9 @@ blockquote cite {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
+}
+.sessions-list strong {
+  font-weight: 500;
 }
 
 .school-img-wrap {
@@ -997,6 +1002,20 @@ blockquote cite {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 160px 160px 160px 160px;
   }
+}
+
+/* ---- TEACHERS SPANNING BOTH COLUMNS ---- */
+.teachers-section-full {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+.teachers-section-full h4 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
 }
 
 /* ---- FOOTER ---- */
