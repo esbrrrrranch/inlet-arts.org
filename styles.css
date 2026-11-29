@@ -502,7 +502,7 @@ section {
 .section-header p {
   font-size: 17px;
   color: var(--text-muted);
-  max-width: 600px;
+  max-width: 680px;
   line-height: 1.7;
 }
 
@@ -1096,6 +1096,34 @@ blockquote cite {
 }
 
 /* ---- GIVE PAGE ---- */
+.give-cta {
+  max-width: 680px;
+  margin: 2.5rem 0 3rem;
+  text-align: center;
+}
+.give-cta-btn {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.give-cta-btn:hover {
+  background: var(--teal);
+  transform: translateY(-2px);
+}
+.give-cta-note {
+  margin-top: 0.75rem;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
 .give-methods {
   display: flex;
   flex-direction: column;
