@@ -1407,3 +1407,119 @@ footer a:hover {
     padding: 0.75rem 1.25rem;
   }
 }
+
+/* ---- RISE highlights + sample schedule ---- */
+.rise-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 3rem 0;
+}
+.rise-highlight {
+  background: var(--mist);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.rise-highlight h4,
+.schedule h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.rise-highlight h4 {
+  font-size: 22px;
+}
+.schedule h3 {
+  font-size: 30px;
+}
+.schedule table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.schedule th,
+.schedule td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--sand);
+}
+.schedule th {
+  width: 35%;
+  padding-right: 1rem;
+  font-weight: 500;
+}
+@media (max-width: 768px) {
+  .rise-highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .rise-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- RISE photo gallery ---- */
+.rise-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 3rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.rise-shot {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.rise-shot-tall {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  aspect-ratio: auto;
+  position: relative;
+}
+.rise-shot-tall img {
+  position: absolute;
+  inset: 0;
+}
+.rise-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1);
+}
+@media (max-width: 480px) {
+  .rise-gallery {
+    grid-template-columns: 1fr;
+  }
+  .rise-shot-tall {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* ---- RISE main images ---- */
+.rise-heroes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-content: start;
+}
+.rise-heroes .program-img-wrap {
+  aspect-ratio: 3 / 2;
+}
+.rise-heroes .program-img-wrap:first-child {
+  grid-column: 1 / -1;
+}
+.rise-intro .rise-heroes {
+  margin-bottom: 2.5rem;
+}
+.rise-intro .rise-heroes .program-img-wrap:first-child {
+  aspect-ratio: 16 / 9;
+}
+.rise-intro .rise-heroes .program-img-wrap:first-child img {
+  object-position: 50% 25%;
+}
