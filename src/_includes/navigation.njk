@@ -1,7 +1,19 @@
+{% macro mainLinks(showGive) %}
+  {% for link in navigation.main %}
+    {% if showGive and link.href == "give.html" %}
+      <a class="home-action give-action" href="{{ link.href }}">
+        {{ link.label }} <img alt="" src="/images/icons/inlet-arrow.svg" />
+      </a>
+    {% else %}
+      <a href="{{ link.href }}">{{ link.label }}</a>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+
 <nav id="navbar">
   <div class="nav-brand">
     <a href="index.html">
-      <img src="/images/logos/inlet-arts-horizontal.png" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
+      <img src="/images/logos/inlet-arts-logo-horizontal.png" width="512" height="146" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
     </a>
   </div>
   <div class="nav-links">
@@ -14,11 +26,13 @@
         {% endfor %}
       </div>
     </div>
-    {% for link in navigation.main %}
-      <a href="{{ link.href }}">{{ link.label }}</a>
-    {% endfor %}
+    {{ mainLinks(home) }}
   </div>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">&#9776;</button>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
+    <svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24">
+      <path d="M0 2h32M0 12h32M0 22h32" stroke="currentColor" stroke-width="3" />
+    </svg>
+  </button>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
@@ -27,7 +41,5 @@
   {% for link in navigation.programs %}
     <a href="{{ link.href }}" class="mobile-sublink">{{ link.label }}</a>
   {% endfor %}
-  {% for link in navigation.main %}
-    <a href="{{ link.href }}">{{ link.label }}</a>
-  {% endfor %}
+  {{ mainLinks(true) }}
 </div>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 40 425 425" width="425" height="425" role="img" aria-labelledby="title">
+  <title id="title">Inlet Arts</title>
+  <defs>
+    <radialGradient id="deep" cx="44%" cy="53%" r="60%">
+      <stop stop-color="#002644"/>
+      <stop offset=".65" stop-color="#004472"/>
+      <stop offset="1" stop-color="#006096"/>
+    </radialGradient>
+    <linearGradient id="tide" x1="0" y1=".8" x2="1" y2=".4">
+      <stop stop-color="#72c6ae"/>
+      <stop offset=".3" stop-color="#00a7a9"/>
+      <stop offset=".65" stop-color="#007f84"/>
+      <stop offset="1" stop-color="#00585b"/>
+    </linearGradient>
+    <linearGradient id="seafoam" x1="0" y1=".65" x2="1" y2=".35">
+      <stop stop-color="#d7e8bd"/>
+      <stop offset=".45" stop-color="#82c29d"/>
+      <stop offset="1" stop-color="#208e79"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".46" cy=".7" r=".7">
+      <stop stop-color="#f1f2d1"/>
+      <stop offset=".55" stop-color="#c6dfad"/>
+      <stop offset="1" stop-color="#64b58a"/>
+    </radialGradient>
+    <linearGradient id="sky" x1=".12" y1=".1" x2=".94" y2=".65">
+      <stop stop-color="#5fc7d9"/>
+      <stop offset=".38" stop-color="#00a9c5"/>
+      <stop offset="1" stop-color="#006e96"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1=".2" x2="1" y2=".6">
+      <stop stop-color="#009ac0"/>
+      <stop offset=".46" stop-color="#003960"/>
+      <stop offset=".78" stop-color="#005588"/>
+      <stop offset="1" stop-color="#002d51"/>
+    </linearGradient>
+    <filter id="wash" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="23"/>
+      <feColorMatrix values="1.45 1.05 0 0 -.75  1.45 1.05 0 0 -.75  1.45 1.05 0 0 -.75  0 0 0 0 1"/>
+      <feBlend in2="SourceGraphic" mode="soft-light"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <g id="Inlet-Arts" filter="url(#wash)">
+    <path id="Lower-current" fill="url(#deep)" d="M282 220 C373 215 447 257 441 325 C433 389 325 491 197 456 C270 445 354 377 353 308 C352 269 324 236 282 220Z"/>
+    <path id="Deep-water" fill="url(#deep)" d="M190 51 C116 99 126 198 211 225 C266 241 297 273 297 316 C297 364 244 427 179 451 A210.2 210.2 0 0 1 190 51Z"/>
+    <path id="Turquoise-water" fill="url(#tide)" d="M190 51 C116 99 126 198 211 225 C266 241 297 273 297 316 C297 330.4 292.23 346.15 283.8 361.79 C230 283 139 405 49.77 320 A210.2 210.2 0 0 1 190 51Z"/>
+    <path id="Sea-foam" fill="url(#seafoam)" d="M190 51 C116 99 126 198 211 225 C253.9 237.48 282.2 259.69 292.57 289.27 C249 267 217 314 146 296 C87 281 54 232 54.86 172 A210.2 210.2 0 0 1 190 51Z"/>
+    <path id="Shore" fill="url(#light)" d="M190 51 C116 99 126 198 211 225 C218.7 227.24 225.93 229.79 232.67 232.65 C153 264 79 225 66.7 148 A210.2 210.2 0 0 1 190 51Z"/>
+    <path id="Upper-current" fill="url(#wave)" d="M252 41 C370 41 490 155 452 303 C439 222 382 191 300 191 C214 191 172 158 172 111 C172 65 205 41 252 41Z M274 141 a31 31 0 1 0 62 0 a31 31 0 1 0 -62 0Z"/>
+    <path id="Sky" fill="url(#sky)" d="M252 41 C334.6 41 418.18 96.86 447.86 181.14 C418 154 376 140 335.41 135 A31 31 0 0 0 274.59 135 C242 132 209 139 186.22 152.81 C176.71 140.92 172 126.75 172 111 C172 65 205 41 252 41Z"/>
+  </g>
+</svg>

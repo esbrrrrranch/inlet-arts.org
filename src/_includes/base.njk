@@ -6,14 +6,27 @@
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}" />
     <link rel="stylesheet" href="/styles.css" />
+    {% set home = page.filePathStem == "/index" %}
+    {% if home %}
+      {% if previewFont %}
+        <style>
+          @font-face {
+            font-family: "Warnock Pro";
+            src: url("/fonts/warnock-pro-regular.otf") format("opentype");
+            font-display: swap;
+          }
+        </style>
+      {% endif %}
+    {% else %}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    {% endif %}
   </head>
-  <body>
+  <body class="{% if home %}homepage{% endif %}">
     {% include "navigation.njk" %}
     <main>{{ content | safe }}</main>
     {% include "footer.html" %}

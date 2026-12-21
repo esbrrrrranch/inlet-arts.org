@@ -22,7 +22,13 @@ and title. The source path determines the published URL. Keep the existing
   breadcrumbs, and program photos live alongside it.
 - `src/_data/navigation.json` supplies both versions of the menu.
 - `src/styles.css` defines the palette and typography. The site loads
-  Cormorant Garamond and DM Sans from Google Fonts.
+  Cormorant Garamond and DM Sans from Google Fonts on interior pages.
+  The homepage uses Warnock Pro when available, with Georgia as a fallback.
+  For local previews, `pnpm dev` serves `src/fonts/warnock-pro-regular.otf`
+  if present. The font file stays out of Git and the production build.
+- `src/_data/gallery.json` groups the homepage photos by row. Keep the
+  original pixel dimensions and update the grid proportions in `src/styles.css`
+  when changing the composition.
 - `src/script.js` handles menus, active links, and the video player.
 
 ## Images and credits

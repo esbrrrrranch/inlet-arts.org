@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Inlet Arts | Color and typography</title>
+    <style>
+      @font-face {
+        font-family: "Warnock Pro";
+        src:
+          url("../src/fonts/warnock-pro-regular.otf") format("opentype"),
+          local("Warnock Pro Regular");
+        font-display: swap;
+        font-weight: 400;
+      }
+      :root {
+        --serif: "Warnock Pro", Georgia, serif;
+        --sans: system-ui, sans-serif;
+        font-synthesis: none;
+        --inlet: #012a41;
+        --lagoon: #3eb8c1;
+        --sea-glass: #c3ddbb;
+        --coral: #ff815e;
+        --marigold: #f5bc50;
+        --paper: #fdfaf4;
+        --ink: var(--inlet);
+        --body-text: #1a1a1a;
+        --deep-lagoon: #006b73;
+        --deep-coral: #ad422b;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 1320px;
+        padding: clamp(20px, 5vw, 64px);
+      }
+      header,
+      .intro,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header {
+        border-bottom: 1px solid;
+        padding-bottom: 20px;
+      }
+      header img {
+        width: 212px;
+      }
+      .intro {
+        margin: 32px 0 22px;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1;
+      }
+      h1 {
+        font-size: clamp(40px, 5vw, 72px);
+      }
+      header span,
+      .origin {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .origin {
+        margin-bottom: auto;
+      }
+      .colors {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .inlet {
+        --bg: var(--inlet);
+        --fg: var(--paper);
+        --action: var(--coral);
+        --label: var(--inlet);
+      }
+      .lagoon {
+        --bg: var(--lagoon);
+      }
+      .sea-glass {
+        --bg: var(--sea-glass);
+      }
+      .coral {
+        --bg: var(--coral);
+      }
+      .marigold {
+        --bg: var(--marigold);
+      }
+      .sample {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .sample b {
+        color: var(--bg);
+        font-size: 30px;
+        letter-spacing: -0.05em;
+      }
+      .black {
+        background: #000;
+        color: #fff;
+      }
+      .white {
+        background: #fff;
+        color: #000;
+      }
+      .swatch {
+        display: grid;
+      }
+      .note {
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      button,
+      article {
+        background: var(--bg);
+        color: var(--fg, var(--ink));
+      }
+      button {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: start;
+        gap: 5px;
+        padding: clamp(14px, 1.8vw, 24px);
+        min-height: clamp(155px, 15vw, 210px);
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+      }
+      button::before {
+        content: "";
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 16px;
+        height: 16px;
+        border: 1px solid;
+        border-radius: 50%;
+      }
+      button[aria-pressed="true"]::before {
+        background: currentColor;
+        box-shadow: inset 0 0 0 4px var(--bg);
+      }
+      button:hover strong {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      strong {
+        font-size: clamp(19px, 2vw, 28px);
+        letter-spacing: -0.04em;
+      }
+      code {
+        font-size: 15px;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 28px;
+        overflow: hidden;
+      }
+      .copy {
+        padding: clamp(28px, 4vw, 60px);
+        align-self: center;
+      }
+      .copy p {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: clamp(48px, 6.1vw, 84px);
+        margin: 22px 0 32px;
+      }
+      .action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.225em;
+        position: relative;
+        isolation: isolate;
+        color: var(--label, var(--paper));
+        padding: 12px 24px;
+        font: 400 20px/1.4 var(--serif);
+      }
+      .action::before {
+        --cut: 14px;
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--action, var(--inlet));
+        clip-path: polygon(
+          0 0,
+          100% 0,
+          100% calc(100% - var(--cut)),
+          calc(100% - var(--cut)) 100%,
+          0 100%
+        );
+      }
+      .photo,
+      .studio {
+        align-self: center;
+      }
+      .photo img,
+      .studio img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      footer {
+        font-size: 14px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .poster {
+        display: grid;
+        grid-template-columns: 42% 58%;
+        margin-top: 48px;
+        overflow: hidden;
+        background: var(--sea-glass);
+        border-top: 10px solid var(--lagoon);
+        color: var(--inlet);
+      }
+      .poster .copy {
+        padding-left: 5%;
+      }
+      .poster h2 {
+        font-size: clamp(44px, 5vw, 74px);
+        line-height: 1;
+      }
+      .action img {
+        width: 1.8em;
+        height: auto;
+        flex: none;
+        filter: brightness(0) invert(1);
+      }
+      .inlet .action img,
+      .action.secondary img,
+      .action.tertiary img,
+      .spec-links .action:hover img {
+        filter: none;
+      }
+      @media (max-width: 850px) {
+        .origin,
+        header span {
+          display: none;
+        }
+        .swatch {
+          grid-template-columns: 1fr 1fr;
+        }
+        .swatch button {
+          grid-column: 1 / -1;
+        }
+        .colors,
+        article {
+          grid-template-columns: 1fr;
+        }
+        button {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding-right: 52px;
+          min-height: 54px;
+        }
+        button::before {
+          top: calc(50% - 9px);
+        }
+        .sample {
+          padding: 4px 14px;
+        }
+        .sample b {
+          font-size: 20px;
+        }
+        h2 {
+          font-size: 12vw;
+        }
+        header img {
+          width: 160px;
+        }
+        .poster {
+          grid-template-columns: 1fr;
+        }
+        .poster .copy {
+          padding: 28px;
+        }
+        .poster h2 {
+          font-size: 11vw;
+        }
+      }
+      a {
+        color: inherit;
+        text-decoration-color: var(--lagoon);
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.22em;
+      }
+      header a {
+        font: 400 18px/1.4 var(--serif);
+      }
+      .spec-label,
+      .type-controls,
+      .type-meta {
+        font: 550 14px/1.45 var(--sans);
+      }
+      #type {
+        margin-top: clamp(48px, 7vw, 100px);
+        border-top: 1px solid;
+        padding-top: 32px;
+        scroll-margin-top: 16px;
+      }
+      #type h2 {
+        margin: 0;
+        font-size: clamp(44px, 6vw, 80px);
+      }
+      .type-heading,
+      .type-controls,
+      .type-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .tester {
+        margin: 28px 0 40px;
+        padding: clamp(18px, 3vw, 44px);
+        background: var(--sea-glass);
+      }
+      .type-controls,
+      .type-controls label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .type-controls input {
+        width: min(28vw, 180px);
+        accent-color: var(--inlet);
+      }
+      .type-controls select {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        padding: 6px 8px;
+        border: 1px solid currentColor;
+      }
+      #try-type {
+        font: 400 var(--size, 72px)/1.1 var(--face, var(--serif));
+        margin: 40px 0;
+        overflow-wrap: anywhere;
+        letter-spacing: -0.02em;
+      }
+      #try-type:focus {
+        outline: 1px dashed;
+        outline-offset: 8px;
+      }
+      .type-meta {
+        border-top: 1px solid #012a4155;
+        padding-top: 14px;
+      }
+      .spec-row {
+        display: grid;
+        grid-template-columns: minmax(155px, 23%) minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+        border-top: 1px solid #012a4133;
+        padding: 24px 0;
+      }
+      .spec-label {
+        display: grid;
+        gap: 4px;
+      }
+      .spec-label small {
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .example {
+        font: 400 var(--scale)/var(--leading) var(--serif);
+        margin: 0;
+        max-width: 59ch;
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
+      }
+      #type-title,
+      .headline:nth-child(3n + 2 of .headline) .example {
+        color: var(--deep-lagoon);
+      }
+      .headline:nth-child(3n of .headline) .example {
+        color: var(--deep-coral);
+      }
+      .display {
+        letter-spacing: -0.025em;
+      }
+      .body-copy {
+        color: var(--body-text);
+      }
+      .body-copy a {
+        color: var(--inlet);
+      }
+      .utility {
+        font-family: var(--sans);
+      }
+      .eyebrow {
+        font: 650 13px/1.4 var(--sans);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .quote {
+        border-left: 4px solid var(--lagoon);
+        padding-left: 0.75em;
+        max-width: 38ch;
+      }
+      .example ul {
+        margin: 0.6em 0 0;
+        padding-left: 1.25em;
+      }
+      .example li::marker {
+        color: var(--inlet);
+      }
+      .glyphs {
+        letter-spacing: 0.035em;
+        overflow-wrap: anywhere;
+      }
+      .spec-links {
+        max-width: none;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .spec-links .action {
+        font: inherit;
+        text-decoration: none;
+      }
+      .spec-links .action:hover {
+        --action: var(--coral);
+        color: var(--inlet);
+      }
+      .action.secondary {
+        --action: var(--sea-glass);
+        --label: var(--inlet);
+      }
+      .action.tertiary {
+        --label: var(--inlet);
+      }
+      .action.tertiary::before {
+        clip-path: polygon(
+          evenodd,
+          0 0,
+          100% 0,
+          100% calc(100% - var(--cut)),
+          calc(100% - var(--cut)) 100%,
+          0 100%,
+          0 0,
+          2px 2px,
+          calc(100% - 2px) 2px,
+          calc(100% - 2px) calc(100% - var(--cut) - 0.83px),
+          calc(100% - var(--cut) - 0.83px) calc(100% - 2px),
+          2px calc(100% - 2px),
+          2px 2px
+        );
+      }
+      .spec-links .secondary:hover {
+        --action: var(--lagoon);
+      }
+      .spec-links .tertiary:hover {
+        --action: var(--deep-lagoon);
+      }
+      .spec-links .action:focus-visible {
+        outline: 2px solid var(--deep-lagoon);
+        outline-offset: 4px;
+      }
+      .button-sample {
+        display: grid;
+        justify-items: start;
+        gap: 8px;
+      }
+      .button-sample span {
+        font: 500 14px/1.4 var(--sans);
+      }
+      @media (max-width: 380px) {
+        .copy .action {
+          font-size: 18px;
+          padding-inline: 14px 20px;
+        }
+      }
+      @media (max-width: 700px) {
+        .spec-row {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .spec-label {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+        }
+        .type-controls input {
+          width: 36vw;
+        }
+        .type-meta {
+          font-size: 12px;
+        }
+        .poster h2 {
+          font-size: 9vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img
+        alt="Inlet Arts"
+        src="../src/images/logos/inlet-arts-logo-horizontal.png"
+      />
+      <a href="#type">Typography ↓</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Color palette</h1>
+        <p>Choose a swatch to preview it below.</p>
+      </div>
+      <div aria-label="Preview background" class="colors" role="group">
+        <div class="swatch inlet">
+          <button aria-pressed="true" class="inlet">
+            <span class="origin">Wordmark</span>
+            <strong>Inlet</strong><code>#012A41</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch lagoon">
+          <button aria-pressed="false" class="lagoon">
+            <span class="origin">Mark</span>
+            <strong>Lagoon</strong><code>#3EB8C1</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch sea-glass">
+          <button aria-pressed="false" class="sea-glass">
+            <span class="origin">Mark</span>
+            <strong>Sea glass</strong><code>#C3DDBB</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch coral">
+          <button aria-pressed="false" class="coral">
+            <span class="origin">Accent</span>
+            <strong>Coral</strong><code>#FF815E</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch marigold">
+          <button aria-pressed="false" class="marigold">
+            <span class="origin">Accent</span>
+            <strong>Marigold</strong><code>#F5BC50</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+      </div>
+      <p class="note">
+        The first three colors come from the logo. Coral and marigold add
+        warmth. The ratios show text contrast on black and white. Aim for 4.5:1
+        for body text and 3:1 for large type.
+      </p>
+      <article class="inlet">
+        <div class="copy">
+          <p>Seattle’s Eastside</p>
+          <h2>Dance belongs<br />to everyone.</h2>
+          <span class="action"
+            >Our programs <img alt="" src="../src/images/icons/inlet-arrow.svg"
+          /></span>
+        </div>
+        <div class="photo">
+          <img
+            alt="Two dancers performing a lift at CHOP SHOP."
+            src="../src/images/photos/bryn-cohn-chop-shop-2016.jpg"
+          />
+        </div>
+      </article>
+      <footer>
+        <span aria-live="polite" id="contrast"></span>
+        <span>Photo by Rex Tranter</span>
+      </footer>
+      <section aria-label="Full palette example" class="poster">
+        <div class="studio">
+          <img
+            alt="A solo dancer arches backward in a flowing skirt."
+            src="../src/images/photos/flowing-skirt-solo.jpg"
+          />
+        </div>
+        <div class="copy">
+          <p>CHOP SHOP &nbsp; / &nbsp; Bellevue</p>
+          <h2>Bodies of Work<br />April 23–25, 2027</h2>
+          <span class="action"
+            >Explore the festival
+            <img alt="" src="../src/images/icons/inlet-arrow.svg"
+          /></span>
+        </div>
+      </section>
+      <footer>Photo by Bret Doss</footer>
+      <section id="type" aria-labelledby="type-title">
+        <div class="type-heading">
+          <h2 id="type-title">Typography</h2>
+          <p>Warnock Pro Regular &amp; system sans</p>
+        </div>
+        <div class="tester">
+          <div class="type-controls">
+            <select id="face" aria-label="Typeface">
+              <option value="serif">Warnock Pro Regular</option>
+              <option value="sans">System sans</option>
+            </select>
+            <label
+              >Size
+              <input
+                type="range"
+                min="14"
+                max="120"
+                value="72"
+                id="size"
+              /><output for="size" id="size-label">72px</output></label
+            >
+          </div>
+          <div
+            id="try-type"
+            role="textbox"
+            aria-label="Editable type sample"
+            contenteditable="plaintext-only"
+            spellcheck="false"
+          >
+            Dance. Access. Education.
+          </div>
+          <div class="type-meta">
+            <span>Click the text to edit it.</span
+            ><span id="font-status" role="status"></span>
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Display<small></small></div>
+          <div
+            class="example display"
+            style="--scale: clamp(44px, 7vw, 96px); --leading: 1.02"
+          >
+            Dance belongs to everyone.
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Heading 1<small></small></div>
+          <div
+            class="example display"
+            style="--scale: clamp(38px, 5.4vw, 72px); --leading: 1.05"
+          >
+            Our programs
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Heading 2<small></small></div>
+          <div
+            class="example display"
+            style="--scale: clamp(34px, 4.2vw, 56px); --leading: 1.1"
+          >
+            Experience Dance Program
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Heading 3<small></small></div>
+          <div
+            class="example"
+            style="--scale: clamp(30px, 3.4vw, 44px); --leading: 1.15"
+          >
+            Dance Blast!
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Heading 4<small></small></div>
+          <div class="example" style="--scale: 34px; --leading: 1.2">
+            Classes and workshops
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Heading 5<small></small></div>
+          <div class="example" style="--scale: 28px; --leading: 1.25">
+            Winter sessions
+          </div>
+        </div>
+        <div class="spec-row headline">
+          <div class="spec-label">Heading 6<small></small></div>
+          <div class="example" style="--scale: 24px; --leading: 1.3">
+            Meet the teachers
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Eyebrow<small></small></div>
+          <div class="example eyebrow" style="--scale: 13px; --leading: 1.4">
+            Seattle’s Eastside &nbsp; / &nbsp; 2027
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Lead<small></small></div>
+          <div
+            class="example body-copy"
+            style="--scale: clamp(24px, 2.2vw, 30px); --leading: 1.35"
+          >
+            We bring dance into schools, studios, and performance spaces across
+            Seattle’s Eastside.
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Body · serif<small></small></div>
+          <div class="example body-copy" style="--scale: 21px; --leading: 1.55">
+            The Experience Dance Program is built on a simple belief: everyone
+            deserves to encounter live dance. We offer free movement classes and
+            open studio sessions with community groups across the Eastside.
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Pull quote<small></small></div>
+          <div
+            class="example quote"
+            style="--scale: clamp(26px, 3vw, 40px); --leading: 1.25"
+          >
+            “Just as inlets connect deep land to open sea, we bring dance into
+            communities that have been out of reach — as a vehicle for human
+            connection, community building, and embodied education.”
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">List and links<small></small></div>
+          <div class="example body-copy" style="--scale: 20px; --leading: 1.5">
+            <p>Community partners and venues</p>
+            <ul>
+              <li>South Bellevue Community Center</li>
+              <li>
+                <a href="https://www.bellevuearts.org/">Bellevue Arts Museum</a>
+              </li>
+              <li>Crossroads Community Center</li>
+            </ul>
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Navigation and actions<small></small></div>
+          <div class="example spec-links" style="--scale: 20px; --leading: 1.4">
+            <a href="https://inlet-arts.org/programs.html">Programs</a
+            ><a href="https://inlet-arts.org/about.html">About</a
+            ><a class="action" href="https://inlet-arts.org/give.html"
+              >Give <img alt="" src="../src/images/icons/inlet-arrow.svg"
+            /></a>
+          </div>
+        </div>
+        <div class="spec-row" id="buttons">
+          <div class="spec-label">Buttons<small></small></div>
+          <div class="example spec-links" style="--scale: 20px; --leading: 1.4">
+            <div class="button-sample">
+              <span>Primary</span>
+              <a class="action" href="https://inlet-arts.org/programs.html"
+                >Our programs
+                <img alt="" src="../src/images/icons/inlet-arrow.svg"
+              /></a>
+            </div>
+            <div class="button-sample">
+              <span>Secondary</span>
+              <a
+                class="action secondary"
+                href="https://inlet-arts.org/about.html"
+                >About us <img alt="" src="../src/images/icons/inlet-arrow.svg"
+              /></a>
+            </div>
+            <div class="button-sample">
+              <span>Tertiary</span>
+              <a
+                class="action tertiary"
+                href="https://inlet-arts.org/contact.html"
+                >Contact us
+                <img alt="" src="../src/images/icons/inlet-arrow.svg"
+              /></a>
+            </div>
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Caption<small></small></div>
+          <div class="example body-copy utility" style="--scale: 14px; --leading: 1.5">
+            Bryn Cohn dancers performing at CHOP SHOP, February 2016. Photo by
+            Rex Tranter.
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Figures<small></small></div>
+          <div
+            class="example"
+            style="--scale: clamp(30px, 4vw, 56px); --leading: 1.15"
+          >
+            410+ &nbsp; 76 &nbsp; 1,000+ &nbsp; $25.00
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Character set<small></small></div>
+          <div
+            class="example glyphs"
+            style="--scale: clamp(24px, 3vw, 38px); --leading: 1.4"
+          >
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789
+            &amp; @ # % $ ! ? “ ” ‘ ’ — – ( ) ↗
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const specimen = document.querySelector("#try-type");
+      specimen.textContent = specimen.textContent.trim();
+      const face = document.querySelector("#face");
+      const size = document.querySelector("#size");
+      const statusLabel = document.querySelector("#font-status");
+      const updateType = () => {
+        specimen.style.setProperty("--face", "var(--" + face.value + ")");
+        specimen.style.setProperty("--size", size.value + "px");
+        document.querySelector("#size-label").value = size.value + "px";
+      };
+      if (window.innerWidth < 700) size.value = 40;
+      size.addEventListener("input", updateType);
+      face.addEventListener("change", updateType);
+      updateType();
+      document.fonts
+        .load('400 24px "Warnock Pro"')
+        .then(() => {
+          statusLabel.textContent = "Warnock Pro Regular loaded";
+        })
+        .catch(() => {
+          statusLabel.textContent =
+            "Warnock Pro unavailable. Showing Georgia instead.";
+        });
+      const labelSizes = () => {
+        document.querySelectorAll(".spec-row").forEach((row) => {
+          const style = getComputedStyle(row.querySelector(".example"));
+          const family = style.fontFamily.includes("Warnock")
+            ? "Warnock"
+            : "System";
+          row.querySelector("small").textContent =
+            family +
+            " · " +
+            Math.round(parseFloat(style.fontSize)) +
+            " / " +
+            Math.round(parseFloat(style.lineHeight)) +
+            " px";
+        });
+      };
+      window.addEventListener("resize", labelSizes);
+      labelSizes();
+      const preview = document.querySelector("article");
+      const swatches = document.querySelectorAll("button");
+      const luminance = (color) => {
+        const [r, g, b] = color.match(/\d+/g).map((value) => {
+          const channel = Number(value) / 255;
+          return channel <= 0.04045
+            ? channel / 12.92
+            : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (foreground, background) => {
+        const a = luminance(foreground);
+        const b = luminance(background);
+        return ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(1);
+      };
+      document.querySelectorAll(".sample").forEach((sample) => {
+        const color = getComputedStyle(sample.querySelector("b")).color;
+        const ratio = contrast(color, getComputedStyle(sample).backgroundColor);
+        sample.querySelector("span").textContent = `${ratio}:1`;
+      });
+      const select = (selected) => {
+        swatches.forEach((button) =>
+          button.setAttribute("aria-pressed", button === selected),
+        );
+        preview.className = selected.className;
+        const { backgroundColor, color } = getComputedStyle(preview);
+        document.querySelector("#contrast").textContent =
+          `Text contrast on ${selected.querySelector("strong").textContent} · ${contrast(color, backgroundColor)}:1`;
+      };
+      swatches.forEach((button) =>
+        button.addEventListener("click", () => select(button)),
+      );
+      select(document.querySelector('[aria-pressed="true"]'));
+    </script>
+  </body>
+</html>

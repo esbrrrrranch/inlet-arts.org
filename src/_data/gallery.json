@@ -1,0 +1,48 @@
+[
+  [
+    {
+      "alt": "Two dancers in white performing a lift",
+      "file": "photos/duet-in-white.jpg",
+      "height": 1331,
+      "width": 2000
+    },
+    {
+      "alt": "An ensemble reaching across a blue-lit stage",
+      "file": "photos/blue-lit-ensemble.jpg",
+      "height": 1200,
+      "width": 960
+    },
+    {
+      "alt": "A solo dancer in a flowing skirt arching backward",
+      "file": "photos/flowing-skirt-solo.jpg",
+      "height": 800,
+      "width": 1000
+    }
+  ],
+  [
+    {
+      "alt": "Dancers reaching forward together in a studio class",
+      "file": "photos/studio-rehearsal.jpg",
+      "height": 1278,
+      "width": 1920
+    },
+    {
+      "alt": "Two dancers turning in a supported lean",
+      "file": "photos/partnered-turn.jpg",
+      "height": 2000,
+      "width": 1331
+    },
+    {
+      "alt": "A solo dancer balancing on one hand on the stage floor",
+      "file": "photos/solo-floorwork.jpg",
+      "height": 1334,
+      "width": 2000
+    },
+    {
+      "alt": "CHOP SHOP artists in a panel discussion on stage",
+      "file": "photos/chop-shop-artist-panel.jpg",
+      "height": 844,
+      "width": 1500
+    }
+  ]
+]

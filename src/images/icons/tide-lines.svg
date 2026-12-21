@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" stroke="#3eb8c1" stroke-width="1.2">
+  <path vector-effect="non-scaling-stroke" d="M0 14C200 14 250 61 450 61S800 14 1000 14"/>
+  <path vector-effect="non-scaling-stroke" d="M0 24C200 24 270 65 470 65S800 24 1000 24"/>
+  <path vector-effect="non-scaling-stroke" d="M0 34C200 34 290 69 490 69S800 34 1000 34"/>
+  <path vector-effect="non-scaling-stroke" d="M0 44C200 44 310 74 510 74S800 44 1000 44"/>
+  <path vector-effect="non-scaling-stroke" d="M0 54C200 54 330 80 530 80S800 54 1000 54"/>
+</svg>

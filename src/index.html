@@ -4,110 +4,100 @@ layout: base.njk
 title: "Inlet Arts | Dance. Access. Education. — Seattle's Eastside"
 ---
 
-<section id="home">
-  <div class="hero">
-    <div class="hero-img-wrap">
-      <img
-        src="/images/photos/salish-sea-inlets.jpg"
-        alt="Aerial view of the Salish Sea and Pacific Northwest inlets"
-        class="hero-img"
-        onerror="this.parentElement.classList.add('hero-fallback')"
-      />
-      <div class="hero-overlay"></div>
-    </div>
-    <div class="hero-content">
-      <p class="eyebrow">Seattle's Eastside</p>
-      <h1>Dance belongs<br />to everyone.</h1>
-      <div class="hero-btns">
-        <a href="programs.html" class="btn-primary">Our programs</a>
-        <a href="about.html" class="btn-secondary">About us</a>
-      </div>
+<section id="home" aria-labelledby="welcome">
+  <div class="hero-content">
+    <p class="home-label">Seattle’s Eastside</p>
+    <h1 id="welcome">Dance belongs<br /><span>to everyone.</span></h1>
+    <div class="hero-btns">
+      <a href="programs.html" class="home-action"
+        >Our programs <img alt="" src="/images/icons/inlet-arrow.svg"
+      /></a>
+      <a href="about.html" class="home-action secondary"
+        >About us <img alt="" src="/images/icons/inlet-arrow.svg"
+      /></a>
     </div>
   </div>
+  <img
+    class="sound"
+    src="/images/photos/puget-sound-800.webp"
+    srcset="
+      /images/photos/puget-sound-800.webp   800w,
+      /images/photos/puget-sound-1600.webp 1600w
+    "
+    sizes="(max-width: 760px) 100vw, (max-width: 1520px) 46vw, 700px"
+    width="1600"
+    height="1600"
+    fetchpriority="high"
+    alt="Aerial view of Puget Sound, its islands and the Olympic Mountains"
+  />
+</section>
 
-  <div class="home-intro">
-    <p class="mission-label">Our Mission</p>
-    <blockquote class="mission-quote">
-      "Just as inlets connect deep land to open sea, we bring dance into
+<section class="home-intro" aria-labelledby="mission">
+  <canvas class="tide" aria-hidden="true"></canvas>
+  <div class="mission-copy">
+    <h2 id="mission" class="home-label">Our mission</h2>
+    <blockquote>
+      “Just as inlets connect deep land to open sea, we bring dance into
       communities that have been out of reach — as a vehicle for human
-      connection, community building, and embodied education."
+      connection, community building, and embodied education.”
     </blockquote>
-    <p class="org-description">
-      Inlet Arts / Dance. Access. Education. is a 501(c)(3) nonprofit
-      organization based on Seattle's Eastside. We produce and present
-      contemporary dance, provide professional artist development, and bring
-      dance education to schools and communities across the greater Seattle
-      region.
-    </p>
-    <div class="stat-row">
-      <div class="stat">
-        <span class="stat-n">410+</span>
-        <span class="stat-l">artists presented</span>
-      </div>
-      <div class="stat">
-        <span class="stat-n">76</span>
-        <span class="stat-l">dance companies</span>
-      </div>
-      <div class="stat">
-        <span class="stat-n">1,000+</span>
-        <span class="stat-l">Experience Dance Program participants</span>
-      </div>
+  </div>
+</section>
+
+<section class="home-impact" id="impact" aria-label="About Inlet Arts">
+  <p class="org-description">
+    Inlet Arts is a 501(c)(3) nonprofit organization based on Seattle’s
+    Eastside. We produce and present contemporary dance, provide professional
+    artist development, and bring dance education to schools and communities
+    across the greater Seattle region.
+  </p>
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-n">410+</span>
+      <span class="stat-l">artists presented</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">76</span>
+      <span class="stat-l">dance companies</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">1,000+</span>
+      <span class="stat-l">Experience Dance Program participants</span>
     </div>
   </div>
 </section>
 
-<section class="home-gallery">
+<section class="home-gallery" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">In motion</h2>
   <div class="gallery-grid">
-    <div class="gallery-cell cell-panel">
-      <img
-        src="/images/photos/chop-shop-artist-panel.jpg"
-        alt="CHOP SHOP artists in panel discussion on stage"
-      />
-      <span class="gallery-credit"
-        >© {{ attribution['photos/chop-shop-artist-panel.jpg'] }}</span
-      >
+    {% for row in gallery %}
+    <div class="gallery-row">
+      {% for photo in row %}
+      <figure>
+        <a href="/images/{{ photo.file }}" aria-haspopup="dialog">
+          <img
+            src="/images/{{ photo.file }}"
+            alt="{{ photo.alt }}"
+            width="{{ photo.width }}"
+            height="{{ photo.height }}"
+            loading="lazy"
+          />
+        </a>
+        {% if attribution[photo.file] %}
+        <figcaption>Photo by {{ attribution[photo.file] }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endfor %}
     </div>
-    <div class="gallery-cell cell-lift">
-      <img
-        src="/images/photos/duet-in-white.jpg"
-        alt="Two dancers in white performing a lift"
-      />
-    </div>
-    <div class="gallery-cell cell-dynamic">
-      <img
-        src="/images/photos/partnered-turn.jpg"
-        alt="Dancers in dynamic performance"
-      />
-    </div>
-    <div class="gallery-cell cell-rehearsal">
-      <img
-        src="/images/photos/studio-rehearsal.jpg"
-        alt="Dancers in rehearsal class"
-      />
-    </div>
-    <div class="gallery-cell cell-floor">
-      <img
-        src="/images/photos/solo-floorwork.jpg"
-        alt="Solo dancer on stage floor"
-      />
-    </div>
-    <div class="gallery-cell cell-solo">
-      <img
-        src="/images/photos/flowing-skirt-solo.jpg"
-        alt="Solo dancer with flowing skirt"
-      />
-      <span class="gallery-credit"
-        >© {{ attribution['photos/flowing-skirt-solo.jpg'] }}</span
-      >
-    </div>
-    <div class="gallery-cell cell-blue">
-      <img
-        src="/images/photos/blue-lit-ensemble.jpg"
-        alt="Ensemble in blue stage lighting"
-      />
-      <span class="gallery-credit"
-        >© {{ attribution['photos/blue-lit-ensemble.jpg'] }}</span
-      >
-    </div>
+    {% endfor %}
   </div>
+  <dialog aria-label="Photo gallery" class="viewer">
+    <form method="dialog"><button aria-label="Close gallery">×</button></form>
+    <div class="viewer-photo"></div>
+    <div class="viewer-controls">
+      <button type="button" aria-label="Previous photo">←</button>
+      <p aria-live="polite"></p>
+      <button type="button" aria-label="Next photo">→</button>
+    </div>
+  </dialog>
 </section>
