@@ -14,21 +14,9 @@
     }
   ],
   "programs": [
-    {
-      "href": "danceblast.html",
-      "label": "Dance Blast!"
-    },
-    {
-      "href": "rise.html",
-      "label": "RISE"
-    },
-    {
-      "href": "chopshop.html",
-      "label": "CHOP SHOP: Bodies of Work"
-    },
-    {
-      "href": "experience.html",
-      "label": "Experience Dance Program"
-    }
+    "danceblast",
+    "rise",
+    "chopshop",
+    "experience"
   ]
 }

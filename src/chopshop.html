@@ -1,66 +1,38 @@
 ---
 description: "CHOP SHOP: Bodies of Work returns April 23–25, 2027 at Meydenbauer Theater in Bellevue. A contemporary dance festival with 14 years of history on Seattle's Eastside."
-layout: base.njk
+layout: page.njk
 title: "CHOP SHOP: Bodies of Work | Inlet Arts"
 ---
 
-<section id="chopshop">
-  <div class="section-wrap">
-    {% include "breadcrumb.html" %}
-
-    <div
-      class="program-block reverse"
-      style="border-bottom: none; padding-bottom: 0"
-    >
-      <div class="program-img-col">
-        <a href="https://www.chopshopdance.org" target="_blank" rel="noopener">
-          <img
-            src="/images/logos/chop-shop-logo.png"
-            alt="CHOP SHOP: Bodies of Work"
-            class="chopshop-logo"
-          />
-        </a>
-        {% include "chop-shop-photo.html" %}
-      </div>
-      <div class="program-text">
-        <span class="tag">Festival · April 23–25, 2027 · Bellevue, WA</span>
-        <h3>
-          <a href="https://www.chopshopdance.org" target="_blank" rel="noopener"
-            >CHOP SHOP: Bodies of Work ↗</a
-          >
-        </h3>
-        <p>
-          A weekend-long contemporary dance festival returning to Seattle's
-          Eastside after a six-year hiatus. April 23–25, 2027 at Meydenbauer
-          Theater in Bellevue, led by Emily Schoen Branch and Eva Stone.
-        </p>
-        <p>
-          Visit
-          <a
-            href="https://www.chopshopdance.org"
-            target="_blank"
-            rel="noopener"
-            class="text-link"
-            >chopshopdance.org ↗</a
-          >
-          for tickets, artist announcements, and details about the 2027
-          festival.
-        </p>
-        <div class="callout-box">
-          <h4>Stay in the loop</h4>
-          <p>
-            Artist announcements and ticket sales are coming soon. Email
-            <a href="mailto:emily@inlet-arts.org" class="text-link"
-              >emily@inlet-arts.org</a
-            >
-            or
-            <a href="mailto:info@chopshopdance.org" class="text-link"
-              >info@chopshopdance.org</a
-            >
-            to be added to the CHOP SHOP mailing list.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% from "program.njk" import programBlock with context %} {% call
+programBlock(page.fileSlug) %}
+<p>
+  A weekend-long contemporary dance festival returning to Seattle's Eastside
+  after a six-year hiatus. April 23–25, 2027 at Meydenbauer Theater in Bellevue,
+  led by Emily Schoen Branch and Eva Stone.
+</p>
+<p>
+  Visit
+  <a href="https://www.chopshopdance.org" target="_blank" rel="noopener"
+    >chopshopdance.org ↗</a
+  >
+  for tickets, artist announcements, and details about the 2027 festival.
+</p>
+<a
+  class="action"
+  href="https://www.chopshopdance.org"
+  target="_blank"
+  rel="noopener"
+  >Visit CHOP SHOP</a
+>
+<div class="callout-box">
+  <h2>Stay in the loop</h2>
+  <p>
+    Artist announcements and ticket sales are coming soon. Email
+    <a href="mailto:emily@inlet-arts.org">emily@inlet-arts.org</a>
+    or
+    <a href="mailto:info@chopshopdance.org">info@chopshopdance.org</a>
+    to be added to the CHOP SHOP mailing list.
+  </p>
+</div>
+{% endcall %}

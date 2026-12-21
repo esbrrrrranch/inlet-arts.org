@@ -1,0 +1,50 @@
+{
+  "chopshop": {
+    "action": "Festival details and history",
+    "alt": "CHOP SHOP performance",
+    "caption": "Bryn Cohn dancers performing in CHOP SHOP, February 2016.",
+    "image": "photos/bryn-cohn-chop-shop-2016.jpg",
+    "label": "CHOP SHOP: Bodies of Work",
+    "summary": [
+      "A weekend-long contemporary dance festival returning to Seattle's Eastside after a six-year hiatus. April 23–25, 2027 at Meydenbauer Theater in Bellevue.",
+      "Since 2008: 410+ artists, 76 companies, 70+ master classes."
+    ],
+    "tag": "Festival · April 23–25, 2027 · Bellevue, WA"
+  },
+  "danceblast": {
+    "action": "Sessions and registration",
+    "alt": "Children and their teacher sit in a circle and reach upward",
+    "anchor": "dance-blast",
+    "caption": "Youth participating in a Dance Blast class in Northshore School District, October 2026.",
+    "image": "dance-blast/floor-circle.jpg",
+    "label": "Dance Blast!",
+    "summary": [
+      "Inlet Arts' after-school dance program for grades K–5 — running this winter at five schools across the Northshore School District, Woodinville, Sammamish, and Seattle.",
+      "Seven to ten weeks of movement, creativity, and joy — ending with an open showing for families. Scholarships are available."
+    ],
+    "tag": "Youth · After-School Programming"
+  },
+  "experience": {
+    "action": "About this program",
+    "alt": "Experience Dance Program",
+    "caption": "Dancers in a master class offered by CHOP SHOP, February 2018.",
+    "image": "photos/chop-shop-master-class-2018.jpg",
+    "label": "Experience Dance Program",
+    "summary": [
+      "Free lecture-demonstrations, movement classes, and open studio sessions woven through all Inlet Arts programming — in partnership with community groups across the Eastside.",
+      "1,000+ participants served at venues including South Bellevue Community Center, Bellevue Arts Museum, Crossroads Community Center, and Eastside libraries."
+    ],
+    "tag": "Community · Year-round"
+  },
+  "rise": {
+    "action": "Learn more",
+    "alt": "A dancer stands among a crouching ensemble against a deep blue backdrop",
+    "image": "rise/soloist-over-group.jpg",
+    "label": "RISE",
+    "summary": [
+      "A two-week summer intensive at Western Washington University, pairing cutting-edge contemporary choreographers with professionally-oriented dancers to premiere new work.",
+      "Daily classes with deeply practiced, kind educators, afternoon rehearsals, and a public performance on July 3."
+    ],
+    "tag": "Intensive · June 20 – July 4, 2027 · Bellingham, WA"
+  }
+}

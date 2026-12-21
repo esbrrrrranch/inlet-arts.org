@@ -1,0 +1,20 @@
+<h2>{{ sessions.season }} Sessions</h2>
+<ul class="sessions-list">
+  {% for school in sessions.schools %}
+    <li id="school-{{ school.id }}">
+      <img src="/images/{{ school.image }}" alt="" />
+      <div class="school-text">
+        <strong>
+          <a href="{{ school.url }}" target="_blank" rel="noopener">{{ school.name }}</a>
+          {% if school.city %} — {{ school.city }}{% endif %}
+        </strong><br />
+        {% if school.dates %}{{ school.dates }}<br />{% endif %}
+        {% if school.registration %}
+          <a class="action secondary" href="{{ school.registration }}" target="_blank" rel="noopener" aria-label="Register for {{ school.name }}">Register</a>
+        {% else %}
+          <span class="text-muted">Registration coming soon</span>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

@@ -18,18 +18,28 @@ Edit the HTML files in `src/`. Each page starts with its description, layout,
 and title. The source path determines the published URL. Keep the existing
 `.html` links and the `/danceblast/` short link.
 
-- `src/_includes/base.njk` defines the document. Shared navigation, footer,
-  breadcrumbs, and program photos live alongside it.
-- `src/_data/navigation.json` supplies both versions of the menu.
-- `src/styles.css` defines the palette and typography. The site loads
-  Cormorant Garamond and DM Sans from Google Fonts on interior pages.
-  The homepage uses Warnock Pro when available, with Georgia as a fallback.
+- `src/_includes/base.njk` defines the document, navigation, and footer.
+  Use `page.njk` for an interior page with a shared content width and optional
+  `heading` and `introduction`. Program pages get a breadcrumb automatically.
+- `src/_data/navigation.json` orders both menus and the program listing.
+  Each program key matches its page filename without the extension.
+  Edit `src/_data/programs.json` for the shared label, date line, photo,
+  summary, and action text. The `programBlock` macro in
+  `src/_includes/program.njk` renders both summaries and detail introductions.
+- Update the Dance Blast season, dates, schools, and registration URLs in
+  `src/_data/sessions.json`. Omit `registration` to show “Registration coming soon”.
+- `src/styles.css` defines the global palette, fonts, type scale, spacing,
+  and rules in `:root`. Use `.split` for responsive columns, `.divided` for
+  separated sections, and `.action` for links and buttons with the curved arrow.
+  The site uses Warnock Pro when available, with Georgia as a fallback.
   For local previews, `pnpm dev` serves `src/fonts/warnock-pro-regular.otf`
   if present. The font file stays out of Git and the production build.
 - `src/_data/gallery.json` groups the homepage photos by row. Keep the
   original pixel dimensions and update the grid proportions in `src/styles.css`
   when changing the composition.
-- `src/script.js` handles menus, active links, and the video player.
+- `src/script.js` handles menus, active links, the video player, the gallery,
+  and the animated waves. The contact form opens a draft in the visitor’s
+  email app. The visitor sends it there.
 
 ## Images and credits
 
@@ -37,7 +47,7 @@ Put published images in `src/images/` with descriptive lowercase names and
 hyphens. Add each non-logo path relative to that folder to
 [attribution.json](src/_data/attribution.json). Use the photographer’s name
 or `null` for an unknown credit. Reference confirmed names in the adjacent
-caption, following the [master class example](src/_includes/master-class-photo.html).
+caption, using the [photo macro](src/_includes/program.njk) for program images.
 Write alt text for the image in context.
 
 The original captions identify Bret Doss and Rex Tranter. Embedded metadata
@@ -48,7 +58,10 @@ the build. Christopher Duggan photographed the archived Jacob’s Pillow duet.
 
 ## GitHub Pages
 
-Before merging the migration, select **GitHub Actions** as the Pages source
-in repository settings and verify the custom domain is `inlet-arts.org`.
+GitHub Pages uses GitHub Actions for `inlet-arts.org`.
 The [deployment workflow](.github/workflows/deploy.yml) checks formatting,
 builds and tests the site, and publishes only `dist/` from the default branch.
+
+Eleventy builds `src/404.html` as `dist/404.html`. Use root-relative paths
+for assets and links because the browser retains the missing URL. Preview
+the error page at [a missing URL](http://localhost:8000/missing/nested/page).

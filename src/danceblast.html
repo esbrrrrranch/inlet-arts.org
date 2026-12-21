@@ -1,298 +1,120 @@
 ---
 description: "Dance Blast! is Inlet Arts' after-school dance program for grades K–5 on Seattle's Eastside. Seven to ten weeks of movement, creativity, and joy."
-layout: base.njk
+layout: page.njk
 title: "Dance Blast! | Inlet Arts"
 ---
 
-<section id="danceblast">
-  <div class="section-wrap">
-    {% include "breadcrumb.html" %}
+{% from "program.njk" import programBlock with context %} {% call
+programBlock(page.fileSlug) %}
+<p>
+  Inlet Arts' after-school dance program for grades K–5. Learn moves from pop
+  culture, build your own choreography, and close every class with a dance jam:
+  music, lights, full energy.
+</p>
+<p>
+  Seven to ten weeks of movement, creativity, and joy — ending with an open
+  showing for families. Scholarships are available.
+</p>
 
-    <div class="video-embed">
-      <div class="video-facade" id="videoFacade">
+{% endcall %}
+
+<div class="sessions split divided">
+  <div>{% include "sessions.njk" %}</div>
+  <div class="program-img-col">
+    <div class="danceblast-grid">
+      <div class="danceblast-img-wrap" id="db-1">
         <img
-          class="video-thumb"
-          src="https://img.youtube.com/vi/lCAQlxA44bA/maxresdefault.jpg"
-          alt="Dance Blast! Highlight Reel"
+          src="/images/dance-blast/floor-circle.jpg"
+          alt="Children and their teacher sit in a circle and reach upward"
         />
-        <button
-          class="video-play-btn"
-          aria-label="Play Dance Blast! highlight reel"
-        >
-          <svg viewBox="0 0 68 48" width="68" height="48">
-            <path
-              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
-              fill="#fff"
-              fill-opacity=".9"
-            />
-            <path d="M45 24L27 14v20" fill="#c00" />
-          </svg>
-        </button>
-        <iframe
-          class="video-iframe"
-          data-src="https://www.youtube.com/embed/lCAQlxA44bA?autoplay=1&rel=0&modestbranding=1"
-          title="Dance Blast! Highlight Reel"
-          frameborder="0"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+      </div>
+      <div class="danceblast-img-wrap" id="db-3">
+        <img
+          src="/images/dance-blast/spinning.jpg"
+          alt="A child spins with arms outstretched in the gym"
+        />
+      </div>
+      <div class="danceblast-img-wrap" id="db-2">
+        <img
+          src="/images/dance-blast/disco-lights.jpg"
+          alt="Children gather under colorful lights in a mirrored studio"
+        />
+      </div>
+      <div class="danceblast-img-wrap" id="db-5">
+        <img
+          src="/images/dance-blast/reaching.jpg"
+          alt="A student reaches to the side with a teacher behind her"
+        />
+      </div>
+      <div class="danceblast-img-wrap" id="db-6">
+        <img
+          src="/images/dance-blast/group-balance.jpg"
+          alt="Students balance on one leg with their arms extended"
+        />
       </div>
     </div>
-
-    <div
-      class="program-block reverse"
-      style="border-bottom: none; padding-bottom: 0"
-    >
-      <div class="program-img-col">
-        <div class="danceblast-grid">
-          <div class="danceblast-img-wrap" id="db-1">
-            <img
-              src="/images/dance-blast/floor-circle.jpg"
-              alt="Children and their teacher sit in a circle and reach upward"
-              onerror="this.parentElement.classList.add('img-fallback')"
-            />
-          </div>
-          <div class="danceblast-img-wrap" id="db-3">
-            <img
-              src="/images/dance-blast/spinning.jpg"
-              alt="A child spins with arms outstretched in the gym"
-              onerror="this.parentElement.classList.add('img-fallback')"
-            />
-          </div>
-          <div class="danceblast-img-wrap" id="db-2">
-            <img
-              src="/images/dance-blast/disco-lights.jpg"
-              alt="Children gather under colorful lights in a mirrored studio"
-              onerror="this.parentElement.classList.add('img-fallback')"
-            />
-          </div>
-          <div class="danceblast-img-wrap" id="db-5">
-            <img
-              src="/images/dance-blast/reaching.jpg"
-              alt="A student reaches to the side with a teacher behind her"
-              onerror="this.parentElement.classList.add('img-fallback')"
-            />
-          </div>
-          <div class="danceblast-img-wrap" id="db-6">
-            <img
-              src="/images/dance-blast/group-balance.jpg"
-              alt="Students balance on one leg with their arms extended"
-              onerror="this.parentElement.classList.add('img-fallback')"
-            />
-          </div>
-        </div>
-        <p class="photo-caption">
-          <em
-            >Youth participating in a Dance Blast class in Northshore School
-            District, October 2026.</em
-          >
-        </p>
+    <p class="photo-caption">
+      <em
+        >Youth participating in a Dance Blast class in Northshore School
+        District, October 2026.</em
+      >
+    </p>
+  </div>
+</div>
+<div class="callout-box">
+  <h2>Bring Inlet Arts to your school</h2>
+  <p>
+    We're looking for additional schools for 2027 and beyond. If you're a
+    principal, PTA leader, or parent who'd like to bring creative movement to
+    your school, we'd love to talk. We handle instructor hiring, curriculum, and
+    program logistics, and ask schools for space and partnership on
+    registration.
+  </p>
+  <a class="action" href="/contact.html#contact">Get in touch</a>
+</div>
+<div class="teachers-section-full divided">
+  <h2>Meet the Teachers</h2>
+  <div class="teachers-grid">
+    <div class="teacher-card">
+      <div class="teacher-img-wrap">
+        <img src="/images/portraits/kendall.jpg" alt="Kendall" />
       </div>
-      <div class="program-text">
-        <span class="tag">Youth · After-School Programming</span>
-        <h3>Dance Blast!</h3>
-        <p>
-          Inlet Arts' after-school dance program for grades K–5. Learn moves
-          from pop culture, build your own choreography, and close every class
-          with a dance jam: music, lights, full energy.
-        </p>
-        <p>
-          Seven to ten weeks of movement, creativity, and joy — ending with an
-          open showing for families. Scholarships are available.
-        </p>
-
-        <h4>Winter 2027 Sessions</h4>
-        <ul class="sessions-list">
-          <li>
-            <div class="school-img-wrap" id="school-woodmoor">
-              <img
-                src="/images/schools/woodmoor.png"
-                alt="Woodmoor Elementary"
-              />
-            </div>
-            <div class="school-text">
-              <strong
-                ><a
-                  href="https://woodmoor.nsd.org/"
-                  target="_blank"
-                  rel="noopener"
-                  >Woodmoor Elementary</a
-                ></strong
-              ><br />
-              Jan 19 – Mar 23<br />
-              <a
-                href="https://www.zeffy.com/en-US/ticketing/dance-blast-woodmoor-elementary-winter--2027"
-                target="_blank"
-                rel="noopener"
-                class="text-link"
-                >Register &rarr;</a
-              >
-            </div>
-          </li>
-          <li>
-            <div class="school-img-wrap" id="school-arrowhead">
-              <img
-                src="/images/schools/arrowhead.webp"
-                alt="Arrowhead Elementary"
-              />
-            </div>
-            <div class="school-text">
-              <strong
-                ><a
-                  href="https://arrowhead.nsd.org/our-school"
-                  target="_blank"
-                  rel="noopener"
-                  >Arrowhead Elementary</a
-                ></strong
-              ><br />
-              Jan 20 – Mar 17<br />
-              <a
-                href="https://www.zeffy.com/en-US/ticketing/dance-blast-arrowhead-winter--2027"
-                target="_blank"
-                rel="noopener"
-                class="text-link"
-                >Register &rarr;</a
-              >
-            </div>
-          </li>
-          <li>
-            <div class="school-img-wrap" id="school-eastridge">
-              <img
-                src="/images/schools/eastridge.jpg"
-                alt="East Ridge Elementary"
-              />
-            </div>
-            <div class="school-text">
-              <strong
-                ><a
-                  href="https://eastridge.nsd.org/"
-                  target="_blank"
-                  rel="noopener"
-                  >East Ridge Elementary</a
-                >
-                — Woodinville</strong
-              ><br />
-              Jan 13 – Mar 31<br />
-              <a
-                href="https://www.zeffy.com/en-US/ticketing/dance-blast-east-ridge-elementary"
-                target="_blank"
-                rel="noopener"
-                class="text-link"
-                >Register &rarr;</a
-              >
-            </div>
-          </li>
-          <li>
-            <div class="school-img-wrap" id="school-blackwell">
-              <img
-                src="/images/schools/blackwell.jpg"
-                alt="Elizabeth Blackwell Elementary"
-              />
-            </div>
-            <div class="school-text">
-              <strong
-                ><a
-                  href="https://maps.app.goo.gl/pmyRmsqKXuKnjMiP7"
-                  target="_blank"
-                  rel="noopener"
-                  >Elizabeth Blackwell Elementary</a
-                >
-                — Sammamish</strong
-              ><br />
-              <span class="text-muted">Registration coming soon</span>
-            </div>
-          </li>
-          <li>
-            <div class="school-img-wrap" id="school-giddens">
-              <img
-                src="/images/schools/giddens.webp"
-                alt="The Giddens School"
-              />
-            </div>
-            <div class="school-text">
-              <strong
-                ><a
-                  href="https://maps.app.goo.gl/JHLeP5PmfWrcGXcY7"
-                  target="_blank"
-                  rel="noopener"
-                  >The Giddens School</a
-                >
-                — Seattle</strong
-              ><br />
-              <span class="text-muted">Registration coming soon</span>
-            </div>
-          </li>
-        </ul>
-        <div class="callout-box">
-          <h4>Bring Inlet Arts to your school</h4>
-          <p>
-            We're looking for additional schools for 2027 and beyond. If you're
-            a principal, PTA leader, or parent who'd like to bring creative
-            movement to your school, we'd love to talk. We handle instructor
-            hiring, curriculum, and program logistics, and ask schools for space
-            and partnership on registration.
-          </p>
-          <a href="contact.html" class="text-link">Get in touch &rarr;</a>
-        </div>
+      <p class="photo-caption">
+        Photo: {{ attribution['portraits/kendall.jpg'] }}
+      </p>
+      <h3>Kendall</h3>
+      <p>
+        Kendall holds a BA in Dance from the University of Washington. She has
+        been dancing since age 7 and enjoys a wide range of styles. She is
+        co-director of Orange County Peace Camp, an annual summer program for
+        children ages 3–18 in California, and works on Seattle film sets in the
+        camera and lighting departments.
+      </p>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-img-wrap">
+        <img src="/images/portraits/arianna-t.jpg" alt="Arianna" />
       </div>
-      <div class="teachers-section-full">
-        <h4>Meet the Teachers</h4>
-        <div class="teachers-grid">
-          <div class="teacher-card">
-            <div class="teacher-img-wrap">
-              <img
-                src="/images/portraits/kendall.jpg"
-                alt="Kendall"
-                onerror="this.parentElement.classList.add('img-fallback')"
-              />
-            </div>
-            <p class="photo-caption">
-              Photo: {{ attribution['portraits/kendall.jpg'] }}
-            </p>
-            <h5>Kendall</h5>
-            <p>
-              Kendall holds a BA in Dance from the University of Washington. She
-              has been dancing since age 7 and enjoys a wide range of styles.
-              She is co-director of Orange County Peace Camp, an annual summer
-              program for children ages 3–18 in California, and works on Seattle
-              film sets in the camera and lighting departments.
-            </p>
-          </div>
-          <div class="teacher-card">
-            <div class="teacher-img-wrap">
-              <img
-                src="/images/portraits/arianna-t.jpg"
-                alt="Arianna"
-                onerror="this.parentElement.classList.add('img-fallback')"
-              />
-            </div>
-            <h5>Arianna</h5>
-            <p>
-              Arianna holds a BA in Dance and Education from the University of
-              Washington. With years of experience teaching dance, preschool,
-              and elementary school, she is passionate about bringing dance and
-              education together and continues her work as a dance artist and
-              educator in the Seattle area.
-            </p>
-          </div>
-          <div class="teacher-card">
-            <div class="teacher-img-wrap">
-              <img
-                src="/images/portraits/chloe.jpg"
-                alt="Chloe"
-                onerror="this.parentElement.classList.add('img-fallback')"
-              />
-            </div>
-            <h5>Chloe</h5>
-            <p>
-              Chloe is a dancer and educator trained in ballet, jazz, and
-              contemporary dance. She holds a BA in Dance and Political Science
-              from the University of Washington and brings a commitment to
-              inclusive, inspired learning to every class she teaches.
-            </p>
-          </div>
-        </div>
+      <h3>Arianna</h3>
+      <p>
+        Arianna holds a BA in Dance and Education from the University of
+        Washington. With years of experience teaching dance, preschool, and
+        elementary school, she is passionate about bringing dance and education
+        together and continues her work as a dance artist and educator in the
+        Seattle area.
+      </p>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-img-wrap">
+        <img src="/images/portraits/chloe.jpg" alt="Chloe" />
       </div>
+      <h3>Chloe</h3>
+      <p>
+        Chloe is a dancer and educator trained in ballet, jazz, and contemporary
+        dance. She holds a BA in Dance and Political Science from the University
+        of Washington and brings a commitment to inclusive, inspired learning to
+        every class she teaches.
+      </p>
     </div>
   </div>
-</section>
+</div>

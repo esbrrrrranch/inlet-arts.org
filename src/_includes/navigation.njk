@@ -1,45 +1,42 @@
-{% macro mainLinks(showGive) %}
+{% macro mainLinks() %}
   {% for link in navigation.main %}
-    {% if showGive and link.href == "give.html" %}
-      <a class="home-action give-action" href="{{ link.href }}">
-        {{ link.label }} <img alt="" src="/images/icons/inlet-arrow.svg" />
+    {% if link.href == "give.html" %}
+      <a class="action give-action" href="/{{ link.href }}">
+        {{ link.label }}
       </a>
     {% else %}
-      <a href="{{ link.href }}">{{ link.label }}</a>
+      <a href="/{{ link.href }}">{{ link.label }}</a>
     {% endif %}
   {% endfor %}
 {% endmacro %}
 
 <nav id="navbar">
   <div class="nav-brand">
-    <a href="index.html">
+    <a href="/">
       <img src="/images/logos/inlet-arts-logo-horizontal.png" width="512" height="146" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
     </a>
   </div>
   <div class="nav-links">
-    <a href="index.html">Home</a>
+    <a href="/">Home</a>
     <div class="nav-dropdown">
-      <button class="nav-dropdown-trigger" aria-expanded="false">Programs <span class="plus">+</span></button>
+      <button class="nav-dropdown-trigger" aria-expanded="false">Programs</button>
       <div class="nav-dropdown-menu">
-        {% for link in navigation.programs %}
-          <a href="{{ link.href }}">{{ link.label }}</a>
+        <a href="/programs.html">All programs</a>
+        {% for slug in navigation.programs %}
+          <a href="/{{ slug }}.html">{{ programs[slug].label }}</a>
         {% endfor %}
       </div>
     </div>
-    {{ mainLinks(home) }}
+    {{ mainLinks() }}
   </div>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
-    <svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24">
-      <path d="M0 2h32M0 12h32M0 22h32" stroke="currentColor" stroke-width="3" />
-    </svg>
-  </button>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"></button>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <span class="mobile-programs-label">Programs</span>
-  {% for link in navigation.programs %}
-    <a href="{{ link.href }}" class="mobile-sublink">{{ link.label }}</a>
+  <a href="/">Home</a>
+  <a href="/programs.html">Programs</a>
+  {% for slug in navigation.programs %}
+    <a href="/{{ slug }}.html" class="mobile-sublink">{{ programs[slug].label }}</a>
   {% endfor %}
-  {{ mainLinks(true) }}
+  {{ mainLinks() }}
 </div>

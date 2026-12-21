@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<section id="{{ page.fileSlug }}">
+  <div class="section-wrap">
+    {% if programs[page.fileSlug] %}
+      {% include "breadcrumb.html" %}
+    {% elif heading %}
+      <header class="section-header">
+        <h1>{{ heading }}</h1>
+        {% if introduction %}<p>{{ introduction }}</p>{% endif %}
+      </header>
+    {% endif %}
+    {{ content | safe }}
+  </div>
+</section>

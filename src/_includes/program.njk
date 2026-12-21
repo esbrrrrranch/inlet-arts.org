@@ -1,0 +1,43 @@
+{% macro programBlock(slug, overview = false) %}
+  {% set program = programs[slug] %}
+  {% set href = "/" + slug + ".html" %}
+  <div class="program-block split{% if overview %} divided{% endif %}"{% if overview and program.anchor %} id="{{ program.anchor }}"{% endif %}>
+    <div class="program-text">
+      <span class="tag">{{ program.tag }}</span>
+      {% if overview %}
+        <h2><a href="{{ href }}">{{ program.label }}</a></h2>
+        {% for paragraph in program.summary %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+        <a class="action" href="{{ href }}">{{ program.action }}</a>
+      {% else %}
+        <h1>{{ program.label }}</h1>
+        {{ caller() }}
+      {% endif %}
+    </div>
+    {% if not overview and slug == "danceblast" %}
+      {% include "danceblast-video.html" %}
+    {% else %}
+      <div class="program-img-col">
+        {% if not overview and slug == "chopshop" %}
+          <a href="https://www.chopshopdance.org" target="_blank" rel="noopener">
+            <img src="/images/logos/chop-shop-logo.png" alt="{{ program.label }}" class="chopshop-logo" />
+          </a>
+        {% endif %}
+        {{ photo(program.image, program.alt, program.caption) }}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro photo(path, alt, caption = "") %}
+  <figure>
+    <img src="/images/{{ path }}" alt="{{ alt }}" />
+    {% if caption or attribution[path] %}
+      <figcaption class="photo-caption">
+        {% if caption %}{{ caption }}{% endif %}
+        {% if attribution[path] %}Photo: {{ attribution[path] }}{% endif %}
+      </figcaption>
+    {% endif %}
+  </figure>
+{% endmacro %}

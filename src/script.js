@@ -32,19 +32,34 @@ videoFacade?.addEventListener(
   "click",
   () => {
     const iframe = videoFacade.querySelector(".video-iframe");
+    iframe.removeAttribute("tabindex");
     iframe.src = iframe.dataset.src;
+    videoFacade.querySelector("button").hidden = true;
+    iframe.focus();
     videoFacade.classList.add("playing");
   },
   { once: true },
 );
 
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
+const currentPath = window.location.pathname.replace(/\/index\.html$/, "/");
 for (const link of document.querySelectorAll(".nav-links a, .mobile-menu a")) {
-  if (link.getAttribute("href") === currentPage) {
-    link.classList.add("active");
+  if (link.pathname === currentPath) {
     link.setAttribute("aria-current", "page");
   }
 }
+
+const contact = document.querySelector(".contact-form");
+contact?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fields = new FormData(contact);
+  const body =
+    fields.get("message") +
+    "\n\n" +
+    fields.get("name") +
+    "\n" +
+    fields.get("email");
+  window.location.href = contact.action + "?body=" + encodeURIComponent(body);
+});
 
 const viewer = document.querySelector(".viewer");
 if (viewer) {
@@ -92,6 +107,10 @@ const animateTide = (canvas) => {
   const context = canvas.getContext("2d");
   if (!context) return;
 
+  const colors = Array.from(
+    canvas.parentElement.querySelectorAll("path"),
+    (path) => getComputedStyle(path).stroke,
+  );
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const ripples = [];
   let visible = false;
@@ -106,7 +125,6 @@ const animateTide = (canvas) => {
     canvas.width = width * scale;
     canvas.height = height * scale;
     context.scale(scale, scale);
-    context.strokeStyle = getComputedStyle(canvas).color;
     context.lineWidth = 1.2;
   };
 
@@ -121,13 +139,16 @@ const animateTide = (canvas) => {
   const draw = (time) => {
     while (ripples.length && time - ripples[0].time >= 3200) ripples.shift();
     context.clearRect(0, 0, width, height);
-    context.beginPath();
-    for (let line = 0; line < 5; line++) {
+    for (let line = 0; line < colors.length; line++) {
+      context.beginPath();
+      context.strokeStyle = colors[line];
       const top = 14 + line * 10;
       const bottom = 61 + line * 4.75;
       for (let x = 0; x <= width + 4; x += 4) {
-        const phase = 2 * Math.PI * (x / width + time / 34000 - (line - 2) * 0.012);
-        let y = (top + (bottom - top) * (1 - Math.cos(phase)) / 2) * height / 100;
+        const phase =
+          2 * Math.PI * (x / width + time / 34000 - (line - 2) * 0.012);
+        let y =
+          ((top + ((bottom - top) * (1 - Math.cos(phase))) / 2) * height) / 100;
         for (const ripple of ripples) {
           // Two crests travel away from the pointer and fade into the tide.
           const age = (time - ripple.time) / 1000 - line * 0.035;
@@ -140,8 +161,8 @@ const animateTide = (canvas) => {
         if (x === 0) context.moveTo(x, y);
         else context.lineTo(x, y);
       }
+      context.stroke();
     }
-    context.stroke();
     frame = requestAnimationFrame(draw);
   };
 

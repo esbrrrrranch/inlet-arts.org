@@ -1,0 +1,44 @@
+{
+  "schools": [
+    {
+      "dates": "Jan 19 – Mar 23",
+      "id": "woodmoor",
+      "image": "schools/woodmoor.png",
+      "name": "Woodmoor Elementary",
+      "registration": "https://www.zeffy.com/en-US/ticketing/dance-blast-woodmoor-elementary-winter--2027",
+      "url": "https://woodmoor.nsd.org/"
+    },
+    {
+      "dates": "Jan 20 – Mar 17",
+      "id": "arrowhead",
+      "image": "schools/arrowhead.webp",
+      "name": "Arrowhead Elementary",
+      "registration": "https://www.zeffy.com/en-US/ticketing/dance-blast-arrowhead-winter--2027",
+      "url": "https://arrowhead.nsd.org/our-school"
+    },
+    {
+      "city": "Woodinville",
+      "dates": "Jan 13 – Mar 31",
+      "id": "eastridge",
+      "image": "schools/eastridge.jpg",
+      "name": "East Ridge Elementary",
+      "registration": "https://www.zeffy.com/en-US/ticketing/dance-blast-east-ridge-elementary",
+      "url": "https://eastridge.nsd.org/"
+    },
+    {
+      "city": "Sammamish",
+      "id": "blackwell",
+      "image": "schools/blackwell.jpg",
+      "name": "Elizabeth Blackwell Elementary",
+      "url": "https://maps.app.goo.gl/pmyRmsqKXuKnjMiP7"
+    },
+    {
+      "city": "Seattle",
+      "id": "giddens",
+      "image": "schools/giddens.webp",
+      "name": "The Giddens School",
+      "url": "https://maps.app.goo.gl/JHLeP5PmfWrcGXcY7"
+    }
+  ],
+  "season": "Winter 2027"
+}
