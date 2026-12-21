@@ -1,0 +1,34 @@
+{
+  "main": [
+    {
+      "href": "about.html",
+      "label": "About"
+    },
+    {
+      "href": "contact.html",
+      "label": "Press & Contact"
+    },
+    {
+      "href": "give.html",
+      "label": "Give"
+    }
+  ],
+  "programs": [
+    {
+      "href": "danceblast.html",
+      "label": "Dance Blast!"
+    },
+    {
+      "href": "rise.html",
+      "label": "RISE"
+    },
+    {
+      "href": "chopshop.html",
+      "label": "CHOP SHOP: Bodies of Work"
+    },
+    {
+      "href": "experience.html",
+      "label": "Experience Dance Program"
+    }
+  ]
+}

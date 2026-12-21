@@ -1,0 +1,33 @@
+<nav id="navbar">
+  <div class="nav-brand">
+    <a href="index.html">
+      <img src="/images/logos/inlet-arts-horizontal.png" alt="Inlet Arts — Dance · Access · Education" class="nav-logo-img" />
+    </a>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-trigger" aria-expanded="false">Programs <span class="plus">+</span></button>
+      <div class="nav-dropdown-menu">
+        {% for link in navigation.programs %}
+          <a href="{{ link.href }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% for link in navigation.main %}
+      <a href="{{ link.href }}">{{ link.label }}</a>
+    {% endfor %}
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <span class="mobile-programs-label">Programs</span>
+  {% for link in navigation.programs %}
+    <a href="{{ link.href }}" class="mobile-sublink">{{ link.label }}</a>
+  {% endfor %}
+  {% for link in navigation.main %}
+    <a href="{{ link.href }}">{{ link.label }}</a>
+  {% endfor %}
+</div>
