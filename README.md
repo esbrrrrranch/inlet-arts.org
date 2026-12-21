@@ -31,9 +31,8 @@ and title. The source path determines the published URL. Keep the existing
 - `src/styles.css` defines the global palette, fonts, type scale, spacing,
   and rules in `:root`. Use `.split` for responsive columns, `.divided` for
   separated sections, and `.action` for links and buttons with the curved arrow.
-  The site uses Warnock Pro when available, with Georgia as a fallback.
-  For local previews, `pnpm dev` serves `src/fonts/warnock-pro-regular.otf`
-  if present. The font file stays out of Git and the production build.
+  The site and typography preview load Source Serif 4 from Google Fonts,
+  with Georgia as the fallback.
 - `src/_data/gallery.json` groups the homepage photos by row. Keep the
   original pixel dimensions and update the grid proportions in `src/styles.css`
   when changing the composition.

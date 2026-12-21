@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Inlet Arts | Color and typography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap"
+    />
     <style>
-      @font-face {
-        font-family: "Warnock Pro";
-        src:
-          url("../src/fonts/warnock-pro-regular.otf") format("opentype"),
-          local("Warnock Pro Regular");
-        font-display: swap;
-        font-weight: 400;
-      }
       :root {
-        --serif: "Warnock Pro", Georgia, serif;
+        --serif: "Source Serif 4", Georgia, serif;
+        --serif-weight: 400;
+        --heading-weight: 350;
         --sans: system-ui, sans-serif;
         font-synthesis: none;
         --inlet: #012a41;
@@ -67,7 +67,7 @@
       h1,
       h2 {
         font-family: var(--serif);
-        font-weight: 400;
+        font-weight: var(--heading-weight);
         letter-spacing: -0.025em;
         line-height: 1;
       }
@@ -210,7 +210,7 @@
         isolation: isolate;
         color: var(--label, var(--paper));
         padding: 12px 24px;
-        font: 400 20px/1.4 var(--serif);
+        font: var(--serif-weight) 20px/1.4 var(--serif);
       }
       .action::before {
         --cut: 14px;
@@ -324,7 +324,7 @@
         text-underline-offset: 0.22em;
       }
       header a {
-        font: 400 18px/1.4 var(--serif);
+        font: var(--serif-weight) 18px/1.4 var(--serif);
       }
       .spec-label,
       .type-controls,
@@ -373,7 +373,8 @@
         border: 1px solid currentColor;
       }
       #try-type {
-        font: 400 var(--size, 72px)/1.1 var(--face, var(--serif));
+        font: var(--heading-weight) var(--size, 72px)/1.1
+          var(--face, var(--serif));
         margin: 40px 0;
         overflow-wrap: anywhere;
         letter-spacing: -0.02em;
@@ -400,14 +401,17 @@
       }
       .spec-label small {
         font-size: 13px;
-        font-weight: 400;
+        font-weight: var(--serif-weight);
       }
       .example {
-        font: 400 var(--scale)/var(--leading) var(--serif);
+        font: var(--serif-weight) var(--scale)/var(--leading) var(--serif);
         margin: 0;
         max-width: 59ch;
         overflow-wrap: anywhere;
         text-wrap: pretty;
+      }
+      .headline .example {
+        font-weight: var(--heading-weight);
       }
       #type-title,
       .headline:nth-child(3n + 2 of .headline) .example {
@@ -634,12 +638,12 @@
       <section id="type" aria-labelledby="type-title">
         <div class="type-heading">
           <h2 id="type-title">Typography</h2>
-          <p>Warnock Pro Regular &amp; system sans</p>
+          <p>Source Serif 4 · Headings 350 · Body 400 &amp; system sans</p>
         </div>
         <div class="tester">
           <div class="type-controls">
             <select id="face" aria-label="Typeface">
-              <option value="serif">Warnock Pro Regular</option>
+              <option value="serif">Source Serif 4 350</option>
               <option value="sans">System sans</option>
             </select>
             <label
@@ -855,19 +859,20 @@
       face.addEventListener("change", updateType);
       updateType();
       document.fonts
-        .load('400 24px "Warnock Pro"')
-        .then(() => {
-          statusLabel.textContent = "Warnock Pro Regular loaded";
+        .load('350 24px "Source Serif 4"')
+        .then((faces) => {
+          if (!faces.length) throw new Error("font unavailable");
+          statusLabel.textContent = "Source Serif 4 350 loaded";
         })
         .catch(() => {
           statusLabel.textContent =
-            "Warnock Pro unavailable. Showing Georgia instead.";
+            "Source Serif 4 unavailable. Showing Georgia instead.";
         });
       const labelSizes = () => {
         document.querySelectorAll(".spec-row").forEach((row) => {
           const style = getComputedStyle(row.querySelector(".example"));
-          const family = style.fontFamily.includes("Warnock")
-            ? "Warnock"
+          const family = style.fontFamily.includes("Source Serif 4")
+            ? "Source Serif 4"
             : "System";
           row.querySelector("small").textContent =
             family +

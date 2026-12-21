@@ -9,7 +9,10 @@
   --deep-lagoon: #006b73;
   --deep-coral: #ad422b;
   --gutter: clamp(20px, 5vw, 80px);
-  --serif: Georgia, serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --serif-weight: 400;
+  --heading-weight: 350;
+  font-optical-sizing: auto;
   --sans: system-ui, sans-serif;
   --space: clamp(40px, 5vw, 80px);
   --gap: clamp(24px, 4vw, 64px);
@@ -29,7 +32,7 @@
   padding: 0;
 }
 body {
-  font: 400 var(--body-size) / 1.5 var(--serif);
+  font: var(--serif-weight) var(--body-size) / 1.5 var(--serif);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -234,7 +237,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.225em;
-  font: 400 20px/1.4 var(--serif);
+  font: var(--serif-weight) 20px/1.4 var(--serif);
   padding: 12px 24px;
   color: var(--paper);
   background: var(--inlet);
@@ -278,7 +281,7 @@ footer {
   text-align: center;
   background: var(--inlet);
   color: var(--paper);
-  font: 16px/1.6 var(--serif);
+  font: var(--serif-weight) 16px/1.6 var(--serif);
 }
 
 .eyebrow {
@@ -304,7 +307,7 @@ footer {
   overflow-wrap: anywhere;
 }
 :where(.section-wrap) :is(h1, h2, h3) {
-  font-weight: 400;
+  font-weight: var(--heading-weight);
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -546,7 +549,7 @@ footer {
 #give strong {
   display: block;
   color: var(--deep-lagoon);
-  font-weight: 400;
+  font-weight: var(--serif-weight);
   margin-bottom: 16px;
 }
 .give-cta {
@@ -616,7 +619,7 @@ footer {
 }
 .school-text strong {
   font-size: 1.15em;
-  font-weight: 400;
+  font-weight: var(--serif-weight);
 }
 .school-text .action {
   padding: 7px 16px;
@@ -681,7 +684,7 @@ footer {
   text-align: left;
 }
 .schedule :is(th, td) {
-  font-weight: 400;
+  font-weight: var(--serif-weight);
   padding: 14px 0;
   border-block: var(--subtle-rule);
 }
@@ -774,7 +777,7 @@ footer {
 }
 
 #home h1 {
-  font: 400 min(6.75vw, 103px) / 1.02 var(--serif);
+  font: var(--heading-weight) min(6.75vw, 103px) / 1.02 var(--serif);
   letter-spacing: -0.035em;
   margin: 0.4em 0 0.52em;
 }
@@ -815,7 +818,7 @@ footer {
 }
 .home-gallery h2 {
   margin-bottom: 32px;
-  font: 400 clamp(44px, 5vw, 80px) / 1.05 var(--serif);
+  font: var(--heading-weight) clamp(44px, 5vw, 80px) / 1.05 var(--serif);
   letter-spacing: -0.025em;
 }
 .org-description,

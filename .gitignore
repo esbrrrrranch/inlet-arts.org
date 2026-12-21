@@ -17,8 +17,5 @@ coverage/
 # Ignore local logs.
 *.log
 
-# Keep the local preview font out of the public repository.
-/src/fonts/warnock-pro-regular.otf
-
 # Keep the full-resolution source photograph local.
 /puget-sound.jpg

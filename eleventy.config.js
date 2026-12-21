@@ -1,23 +1,7 @@
-import { existsSync } from "node:fs";
-import { readFile, readdir, unlink } from "node:fs/promises";
+import { readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 
 export default (config) => {
-  const font = "src/fonts/warnock-pro-regular.otf";
-  const previewFont =
-    process.env.ELEVENTY_RUN_MODE === "serve" && existsSync(font);
-  config.addGlobalData("previewFont", previewFont);
-  if (previewFont) {
-    config.setServerOptions({
-      onRequest: {
-        "/fonts/warnock-pro-regular.otf": async () =>
-          new Response(await readFile(font), {
-            headers: { "Content-Type": "font/otf" },
-          }),
-      },
-    });
-  }
-
   const assets = ["CNAME", "images", "script.js", "styles.css"];
   for (const asset of assets) config.addPassthroughCopy("src/" + asset);
 
