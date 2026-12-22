@@ -426,6 +426,15 @@ footer {
 .program-text h1 {
   font-size: clamp(44px, 5vw, 78px);
 }
+/* The logo stands in for this title; screen readers still get the text. */
+#chopshop .program-text h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .program-text ul {
   padding-left: 1.15em;
   margin-top: 0.7em;
@@ -726,6 +735,25 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+  }
+  /* Program pages: show the image or video right under the title. */
+  .program-block:not(.divided) {
+    gap: 0;
+  }
+  .program-block:not(.divided) .program-text {
+    display: contents;
+  }
+  .program-block:not(.divided) .program-text > * {
+    order: 1;
+  }
+  .program-block:not(.divided) .program-text > :is(.tag, h1) {
+    order: -1;
+  }
+  .program-block:not(.divided) .program-text > .action {
+    align-self: flex-start;
+  }
+  .program-block:not(.divided) > :is(.program-img-col, .video-embed) {
+    margin-block: 20px 24px;
   }
   .team-card > .team-portrait {
     width: min(100%, 280px);
