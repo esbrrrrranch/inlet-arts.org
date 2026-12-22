@@ -9,12 +9,14 @@
     {
       "alt": "An ensemble reaching across a blue-lit stage",
       "file": "photos/blue-lit-ensemble.jpg",
+      "hideCredit": true,
       "height": 1200,
       "width": 960
     },
     {
       "alt": "A solo dancer in a flowing skirt arching backward",
       "file": "photos/flowing-skirt-solo.jpg",
+      "hideCredit": true,
       "height": 800,
       "width": 1000
     }
@@ -41,6 +43,7 @@
     {
       "alt": "CHOP SHOP artists in a panel discussion on stage",
       "file": "photos/chop-shop-artist-panel.jpg",
+      "hideCredit": true,
       "height": 844,
       "width": 1500
     }

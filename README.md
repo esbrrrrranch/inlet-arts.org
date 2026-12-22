@@ -48,6 +48,8 @@ hyphens. Add each non-logo path relative to that folder to
 or `null` for an unknown credit. Reference confirmed names in the adjacent
 caption, using the [photo macro](src/_includes/program.njk) for program images.
 Write alt text for the image in context.
+To leave a credit off one home page gallery photo, set `hideCredit` on its
+entry in [gallery.json](src/_data/gallery.json).
 
 The original captions identify Bret Doss and Rex Tranter. Embedded metadata
 identifies Quinn Hallenbeck, Steve Korn, and Michael B. Maine. Matching

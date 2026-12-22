@@ -95,6 +95,9 @@ test("Published photos have attribution records and display known credits", () =
     .filter((file) => /^images\/(?!logos\/).*\.(jpg|png|webp|avif)$/.test(file))
     .map((file) => file.slice(7));
   assert.deepEqual(photos.sort(), Object.keys(credits).sort());
+  const gallery = JSON.parse(
+    readFileSync("src/_data/gallery.json", "utf8"),
+  ).flat();
   const documents = [...files]
     .filter((file) => file.endsWith(".html"))
     .map(read);
@@ -102,7 +105,14 @@ test("Published photos have attribution records and display known credits", () =
     const uses = documents.filter((html) => html.includes("/images/" + photo));
     assert.ok(uses.length, photo);
     if (credits[photo]) {
-      for (const html of uses) assert.ok(html.includes(credits[photo]), photo);
+      // Gallery entries marked hideCredit are uncredited on the home page only.
+      const hidden = gallery.some(
+        (item) => item.file === photo && item.hideCredit,
+      );
+      for (const html of uses) {
+        if (hidden && html === read("index.html")) continue;
+        assert.ok(html.includes(credits[photo]), photo);
+      }
     }
   }
 });

@@ -78,7 +78,7 @@ title: "Inlet Arts | Dance. Access. Education. — Seattle's Eastside"
             loading="lazy"
           />
         </a>
-        {% if attribution[photo.file] %}
+        {% if attribution[photo.file] and not photo.hideCredit %}
         <figcaption>Photo by {{ attribution[photo.file] }}</figcaption>
         {% endif %}
       </figure>
